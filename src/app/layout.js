@@ -1,6 +1,5 @@
 import "./globals.css";
-import StoreProvider from '@/store/StoreProvider'
-
+import Providers from "@/app/providers";
 
 export const metadata = {
   title: "Food Ordering Website",
@@ -13,9 +12,9 @@ export default function RootLayout({ children }) {
       <body
         className="dark bg-background-1 text-text-6"
       >
-          <StoreProvider>
+          <Providers>
             {children}
-          </StoreProvider>
+          </Providers>
       </body>
     </html>
   );

@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@source inline("bg-success-1/20");
+@source inline("text-success-1");
+@source inline("bg-error-1/20");
+@source inline("text-error-1");
+@source inline("bg-warning-1/20");
+@source inline("text-warning-1");
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+
+@theme {
+  --color-primary-default: var(--color-primary-default);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-pressed: var(--color-primary-pressed);
+  --color-primary-disabled: var(--color-primary-disabled);
+
+  --color-secondary-default: var(--color-secondary-default);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-secondary-pressed: var(--color-secondary-pressed);
+  --color-secondary-disabled: var(--color-secondary-disabled);
+
+  --color-background-1: var(--color-background-1);
+  --color-background-2: var(--color-background-2);
+  --color-background-3: var(--color-background-3);
+  --color-background-4: var(--color-background-4);
+  --color-background-5: var(--color-background-5);
+
+  --color-text-1: var(--color-text-1);
+  --color-text-2: var(--color-text-2);
+  --color-text-3: var(--color-text-3);
+  --color-text-4: var(--color-text-4);
+  --color-text-5: var(--color-text-5);
+  --color-text-6: var(--color-text-6);
+
+  --color-error-1: var(--color-error-1);
+  --color-error-2: var(--color-error-2);
+  --color-error-3: var(--color-error-3);
+
+  --color-success-1: var(--color-success-1);
+  --color-success-2: var(--color-success-2);
+  --color-success-3: var(--color-success-3);
+
+  --color-warning-1: var(--color-warning-1);
+  --color-warning-2: var(--color-warning-2);
+  --color-warning-3: var(--color-warning-3);
+
+  --text-tiny: 0.625rem;
+  --text-xtiny: 0.5rem;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+.dark {
+  /* Primary — Warm Food Orange */
+  --color-primary-default: hsla(24, 95%, 52%, 1);    /* Vibrant orange */
+  --color-primary-hover:   hsla(24, 92%, 47%, 1);
+  --color-primary-pressed: hsla(24, 90%, 40%, 1);
+  --color-primary-disabled: hsla(24, 35%, 75%, 1);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+  /* Secondary — Fresh Green */
+  --color-secondary-default: hsla(145, 55%, 38%, 1);
+  --color-secondary-hover:   hsla(145, 50%, 33%, 1);
+  --color-secondary-pressed: hsla(145, 48%, 26%, 1);
+  --color-secondary-disabled: hsla(145, 20%, 72%, 1);
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  --color-background-1: hsla(30, 20%, 8%, 1);    /* Deep warm charcoal */
+  --color-background-2: hsla(30, 18%, 12%, 1);   /* Main app surface */
+  --color-background-3: hsla(30, 16%, 18%, 1);   /* Cards */
+  --color-background-4: hsla(30, 14%, 24%, 1);   /* Elevated surfaces */
+  --color-background-5: hsla(30, 12%, 30%, 1);   /* Borders / hover */
+
+  --color-text-1: hsla(0, 0%, 10%, 1);   /* Deep dark text */
+  --color-text-2: hsla(0, 0%, 25%, 1);
+  --color-text-3: hsla(0, 0%, 45%, 1);
+  --color-text-4: hsla(0, 0%, 65%, 1);
+  --color-text-5: hsla(0, 0%, 85%, 1);
+  --color-text-6: hsla(0, 0%, 98%, 1);   /* Near white */
+
+  --color-error-1: hsla(354 70% 53%); /* Error red */
+  --color-error-2: hsla(354 65% 65%); /* Lighter error */
+  --color-error-3: hsla(354 74% 41%); /* Darker error */
+
+  --color-success-1: hsla(134 61% 41%); /* Success green */
+  --color-success-2: hsla(134 47% 51%); /* Lighter success */
+  --color-success-3: hsla(134 70% 35%); /* Darker success */
+
+  --color-warning-1: hsla(45 100% 62%); /* Warning yellow */
+  --color-warning-2: hsla(45 100% 75%); /* Lighter warning */
+  --color-warning-3: hsla(45 100% 50%); /* Darker warning */
 }

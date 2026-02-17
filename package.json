@@ -12,6 +12,7 @@
     "@mdi/react": "^1.6.1",
     "@prisma/client": "^7.4.0",
     "@reduxjs/toolkit": "^2.11.2",
+    "axios": "^1.13.5",
     "bcryptjs": "^3.0.3",
     "next": "16.1.6",
     "nodemailer": "^8.0.1",

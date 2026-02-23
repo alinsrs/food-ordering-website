@@ -1,7 +1,23 @@
+"use client";
+
+import { useState } from "react";
+import Header from "@/components/header/Header";
+import Footer from "@/components/footer/Footer";
+import OTPInput from "@/components/inputs/OTPInput";
+import LoginFlow from "@/components/login/LoginFlow";
+
 export default function LandingPage() {
-  return (
+    const [name, setName] = useState("");
+    const [description, setDescription] = useState("");
+    const [SearchPhrase, setSearchPhrase] = useState("");
+    const [otp, setOtp] = useState("");
+
+
+    return (
     <div>
-      this is a landing page
+
+
+        <Footer></Footer>
     </div>
   );
 }

@@ -10,7 +10,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="fa">
       <body
-        className="dark bg-background-1 text-text-6"
+        className="dark bg-background-1 text-text-6" style={{direction: "rtl"}}
       >
           <Providers>
             {children}

@@ -1,5 +1,5 @@
-import "./globals.css";
-import StoreProvider from '@/store/StoreProvider'
+import "../globals.css";
+import Providers from "@/app/providers";
 
 export const metadata = {
   title: "Food ordering Admin",
@@ -7,15 +7,15 @@ export const metadata = {
 };
 
 export default function AdminLayout({ children }) {
-  return (
-    <html lang="fa">
-      <body
-        className="dark bg-background-1 text-text-6"
-      >
-          <StoreProvider>
+    return (
+        <html lang="fa">
+        <body
+            className="dark bg-background-1 text-text-6" style={{direction: "rtl"}}
+        >
+        <Providers>
             {children}
-          </StoreProvider>
-      </body>
-    </html>
-  );
+        </Providers>
+        </body>
+        </html>
+    );
 }

@@ -4,7 +4,7 @@ import {mdiMagnify, mdiCartOutline, mdiAccountOutline, mdiMenu, mdiClose} from '
 import SearchField from "@/components/inputs/SearchField";
 
 
-export default function Header() {
+export default function Header({onAccountClick}) {
 
     const [isOpen, setIsOpen] = useState(false);
     const [searchPhrase, setSearchPhrase] = useState("");
@@ -14,9 +14,9 @@ export default function Header() {
     }, [isOpen]);
 
     return (
-        <header className="w-full border-b bg-background-1 ">
+        <header className="w-full border-b bg-background-1">
             <div id="headerContainer"
-                 className="w-full max-w-480 mx-auto px-12">
+                 className="w-full max-w-480 mx-auto px-4 md:px-12">
                 <div className="grid grid-cols-3 items-center md:flex gap-4 h-16 md:justify-between">
 
                     {/* 🔹 Toggle (RIGHT in RTL) */}
@@ -57,14 +57,21 @@ export default function Header() {
 
                     {/*icons : login, search, cart*/}
                     <div id="actionsContainer" className="flex items-center justify-end gap-4">
-                        <div className="hidden md:block p-1.5 min-w-4 bg-primary-default/20 rounded-md">
-                            <Icon path={mdiMagnify} size={0.9} className="text-primary-default"/>
+                        <div className="hidden md:flex p-1.5 min-w-4 bg-primary-default/20 rounded-md">
+                            <Icon path={mdiMagnify} size={0.9} className="text-primary-default cursor-pointer"/>
                         </div>
-                        <div className="p-1.5 min-w-4 bg-primary-default/20 rounded-md">
-                            <Icon path={mdiCartOutline} size={0.9} className="text-primary-default"/>
+                        <div className="flex p-1.5 min-w-4 bg-primary-default/20 rounded-md">
+
+                            <Icon path={mdiCartOutline} size={0.9} className="text-primary-default cursor-pointer"/>
                         </div>
-                        <div className="p-1.5 min-w-4 bg-primary-default/20 rounded-md">
-                            <Icon path={mdiAccountOutline} size={0.9} className="text-primary-default"/>
+                        <div className="flex p-1.5 min-w-4 aspect-square bg-primary-default/20 rounded-md">
+                            <button onClick={onAccountClick}>
+                                <Icon
+                                    path={mdiAccountOutline}
+                                    size={0.9}
+                                    className="text-primary-default cursor-pointer"
+                                />
+                            </button>
                         </div>
                     </div>
                 </div>

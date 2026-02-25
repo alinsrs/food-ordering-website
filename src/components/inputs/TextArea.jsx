@@ -34,7 +34,7 @@ export default function TextArea({
     }
 
     // Legend style
-    let legendClass = "absolute top-2.5";
+    let legendClass = "absolute top-2.5 ";
 
     if (touched && !hasValue && isRequired) {
         legendClass = "absolute text-error-1 top-2.5 bg-background-1 right-2";
@@ -42,7 +42,7 @@ export default function TextArea({
 
     if (hasValue || isFocused) {
         legendClass =
-            "absolute -top-2.5 text-text-5 text-sm bg-background-1 right-2";
+            "absolute -top-2.5 text-text-6 text-sm bg-background-1 right-2";
     }
 
     if (isFocused) {
@@ -60,7 +60,7 @@ export default function TextArea({
                     (disabled ? " opacity-60 cursor-not-allowed" : "")
                 }
             >
-                <legend className={"px-3 transition-all duration-200 pointer-events-none " + legendClass}>
+                <legend className={"px-3 transition-all duration-200 pointer-events-none  text-text-6" + legendClass}>
                     {label}
                 </legend>
 

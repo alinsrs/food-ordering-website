@@ -1,7 +1,9 @@
 export default function PhoneStep({ phone, setPhone, onSubmit }) {
+
+
     return (
         <div className="flex flex-col gap-6">
-            <h2 className="text-center text-lg font-semibold">ورود / ثبت‌نام</h2>
+            <h2 className="text-center text-lg font-semibold text-text-6">ورود / ثبت‌نام</h2>
 
             <div className="flex flex-col gap-2">
                 <label className="text-sm text-text-6">شماره همراه</label>
@@ -9,7 +11,7 @@ export default function PhoneStep({ phone, setPhone, onSubmit }) {
                     type="tel"
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="border rounded-md p-3 text-center outline-none focus:ring-2 focus:ring-green-600"
+                    className="border rounded-md border-text-6 text-text-6 p-3 text-center outline-none focus:border-2"
                     placeholder="0912..."
                 />
             </div>
@@ -17,7 +19,7 @@ export default function PhoneStep({ phone, setPhone, onSubmit }) {
             <button
                 onClick={onSubmit}
                 disabled={phone.length !== 11}
-                className="bg-primary-default py-3 rounded-md disabled:opacity-50"
+                className="bg-primary-default text-text-6 py-3 rounded-md disabled:opacity-50 cursor-pointer"
             >
                 ورود
             </button>

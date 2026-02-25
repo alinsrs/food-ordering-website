@@ -68,7 +68,7 @@ export default function OTPInput({ length = 6, value = "", onChange }) {
                     onChange={(e) => handleChange(e, index)}
                     onKeyDown={(e) => handleKeyDown(e, index)}
                     onPaste={handlePaste}
-                    className="w-12 h-12 text-center border rounded-md text-lg font-semibold focus:outline-none focus:ring-2 focus:ring-secondary-default"
+                    className="w-12 h-12 text-center border rounded-md text-lg font-semibold focus:outline-none focus:ring-2 border-text-6 text-text-6"
                 />
             ))}
         </div>

@@ -39,15 +39,15 @@ export default function TextInput({
 
 
     // legend style
-    let legendClass = "absolute top-2.5 right-2 md:right-1 lg:right-2";
+    let legendClass = "absolute top-3 lg:top-2.5 right-2 md:right-1 lg:right-2 text-text-6";
     if (touched && !hasValue && isRequired) {
-        legendClass = "absolute text-error-1 border-error-1 top-2.5 bg-background-1 right-2 md:right-1 lg:right-2";
+        legendClass = "absolute text-error-1 border-error-1 top-3 lg:top-2.5 bg-background-1 right-2 md:right-1 lg:right-2";
     }
     if (hasValue || isFocused) {
-        legendClass = "absolute -top-4 text-text-5 text-sm bg-background-1 right-2 md:right-1 lg:right-2";
+        legendClass = "absolute -top-4 lg:-top-5 text-text-6 text-sm bg-background-1 right-2 md:right-1 lg:right-2";
     }
     if (isFocused) {
-        legendClass = "text-primary-default absolute text-sm bg-background-1 right-2 md:right-1 lg:right-2 -top-4";
+        legendClass = "text-primary-default absolute text-sm bg-background-1 right-2 md:right-1 lg:right-2 -top-4 lg:-top-5";
     }
 
 
@@ -62,7 +62,7 @@ export default function TextInput({
             >
                 <legend
                     className={
-                        "px-3 text-sm sm:text-xs md:text-sm lg:text-lg transition-all duration-200 pointer-events-none " +
+                        "px-3 text-sm lg:text-lg transition-all duration-200 pointer-events-none " +
                         legendClass
                     }
                 >

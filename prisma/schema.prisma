@@ -19,6 +19,25 @@ model User {
   createdAt DateTime       @default(now())
 }
 
+model Category {
+  id        String         @id @default(cuid())
+  image     String?
+  title     String
+  about     String?
+  status    CategoryStatus @default(ENABLED)
+  parentId  String?
+  parent    Category?      @relation("CategoryToChildren", fields: [parentId], references: [id])
+  children  Category[]     @relation("CategoryToChildren")
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+enum CategoryStatus {
+  ENABLED
+  DISABLED
+  DELETED
+}
+
 enum Role {
   ADMIN
   USER

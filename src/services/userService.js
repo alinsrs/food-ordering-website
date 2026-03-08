@@ -102,7 +102,7 @@ export class UserService {
             isNew: foundUser.isNew || false
         }
         res.token = jwt.sign({
-            exp: Math.floor(Date.now() / 1000) + (60 * 60),
+            exp: Math.floor(Date.now() / 1000) + (60 * 60 * 24),
             id: foundUser.id,
             role: foundUser.role,
         }, process.env.SECRET_KEY);

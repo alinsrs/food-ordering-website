@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import {useState} from "react";
 
 export default function TextArea({
                                      label,
                                      value,
+                                     name,
                                      onChange,
                                      isRequired,
                                      error,
@@ -66,6 +67,7 @@ export default function TextArea({
 
                 <textarea
                     rows={rows}
+                    name={name}
                     value={value || ""}
                     placeholder={placeholder}
                     disabled={disabled}
@@ -84,7 +86,7 @@ export default function TextArea({
                 />
             </fieldset>
 
-            {error && touched && !hasValue && isRequired &&(
+            {error && touched && !hasValue && isRequired && (
                 <p className="text-error-1 text-xs mt-1 ml-1">
                     {error}
                 </p>

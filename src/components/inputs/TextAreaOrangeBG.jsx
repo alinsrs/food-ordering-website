@@ -1,17 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import {useState} from "react";
 
 export default function TextAreaOrangeBG({
-                                     label,
-                                     value,
-                                     onChange,
-                                     isRequired,
-                                     error,
-                                     placeholder,
-                                     disabled = false,
-                                     rows = 4
-                                 }) {
+                                             label,
+                                             value,
+                                             onChange,
+                                             isRequired,
+                                             name,
+                                             error,
+                                             placeholder,
+                                             disabled = false,
+                                             rows = 4
+                                         }) {
 
     const [isFocused, setIsFocused] = useState(false);
     const [touched, setTouched] = useState(false);
@@ -67,6 +68,7 @@ export default function TextAreaOrangeBG({
                 <textarea
                     rows={rows}
                     value={value || ""}
+                    name={name}
                     placeholder={placeholder}
                     disabled={disabled}
                     aria-label={label}
@@ -84,7 +86,7 @@ export default function TextAreaOrangeBG({
                 />
             </fieldset>
 
-            {error && touched && !hasValue && isRequired &&(
+            {error && touched && !hasValue && isRequired && (
                 <p className="text-text-1 text-xs mt-1 ml-1">
                     {error}
                 </p>

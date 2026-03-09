@@ -4,7 +4,7 @@ import { useState } from "react";
 import Icon from "@mdi/react";
 import {mdiAccountOutline} from "@mdi/js";
 
-export default function ImageInput() {
+export default function ImageInput({name}) {
     const [image, setImage] = useState(null);
 
     const handleChange = (e) => {
@@ -30,6 +30,7 @@ export default function ImageInput() {
                 )}
                 <input
                     type="file"
+                    name={name}
                     accept="image/*"
                     onChange={handleChange}
                     className="hidden"

@@ -14,6 +14,7 @@ export default function TextInput({
                                       label,
                                       value,
                                       onChange,
+                                      name,
                                       isRequired,
                                       type = "text",
                                       error,
@@ -71,6 +72,7 @@ export default function TextInput({
 
                 <input
                     type={type}
+                    name={name}
                     value={value || ""}
                     placeholder={placeholder}
                     disabled={disabled}

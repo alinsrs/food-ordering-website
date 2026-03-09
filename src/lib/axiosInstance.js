@@ -10,12 +10,12 @@ let token = () => {
 }
 
 let headers = () => {
-    let header =  {
-        "access-control-allow-origin": "*",
-    }
+    let header = {}
+
     if (token())
         header['Authorization'] = `Bearer ${token()}`
-    return header;
+
+    return header
 }
 
 // Function to handle errors
@@ -45,7 +45,8 @@ export async function getData(user , service , endpoint) {
 export async function postData(user , service , endpoint, data, progressCallback) {
     try {
         const response = await axios.post(`${API_BASE_URL(service)}${user ? user + '/' : ''}${endpoint}`, data, {
-                headers: headers("POST", endpoint)
+                headers: headers("POST", endpoint),
+            withCredentials: false
                 , onUploadProgress: (progressEvent) => {
                     const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total)
                     if (progressCallback) progressCallback(percent)

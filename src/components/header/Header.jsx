@@ -1,10 +1,11 @@
 import {useEffect, useState} from "react";
+import Link from "next/link";
 import Icon from "@mdi/react";
 import {mdiMagnify, mdiCartOutline, mdiAccountOutline, mdiMenu, mdiClose} from '@mdi/js';
 import SearchField from "@/components/inputs/SearchField";
 
 
-export default function Header({onAccountClick}) {
+export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
 
     const [isOpen, setIsOpen] = useState(false);
     const [searchPhrase, setSearchPhrase] = useState("");
@@ -49,7 +50,7 @@ export default function Header({onAccountClick}) {
                             <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
                                 <a className="cursor-pointer">ثبت نام</a></li>
                             <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <a className="cursor-pointer">درباره ما</a></li>
+                                <Link href="/aboutUs" className="cursor-pointer">درباره ما</Link></li>
                             <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
                                 <a className="cursor-pointer">تماس با ما</a></li>
                         </ul>
@@ -65,7 +66,13 @@ export default function Header({onAccountClick}) {
                             <Icon path={mdiCartOutline} size={0.9} className="text-primary-default cursor-pointer"/>
                         </div>
                         <div className="flex p-1.5 min-w-4 aspect-square bg-primary-default/20 rounded-md">
-                            <button onClick={onAccountClick}>
+                            <button onClick={() => {
+                                if (isAuthenticated) {
+                                    alert('user is login')
+                                } else {
+                                    onAccountClick(true);
+                                }
+                            }}>
                                 <Icon
                                     path={mdiAccountOutline}
                                     size={0.9}

@@ -11,15 +11,16 @@
 import {useState} from "react";
 
 export default function TextInputOrangeBG({
-                                      label,
-                                      value,
-                                      onChange,
-                                      isRequired,
-                                      type = "text",
-                                      error,
-                                      placeholder,
-                                      disabled = false,
-                                  }) {
+                                              label,
+                                              value,
+                                              onChange,
+                                              name,
+                                              isRequired,
+                                              type = "text",
+                                              error,
+                                              placeholder,
+                                              disabled = false,
+                                          }) {
     const [isFocused, setIsFocused] = useState(false);
     const [touched, setTouched] = useState(false);
 
@@ -73,6 +74,7 @@ export default function TextInputOrangeBG({
                     type={type}
                     value={value || ""}
                     placeholder={placeholder}
+                    name={name}
                     disabled={disabled}
                     aria-label={label}
                     onFocus={() => setIsFocused(true)}

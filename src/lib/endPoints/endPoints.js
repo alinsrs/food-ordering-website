@@ -23,3 +23,15 @@ export async function DELETE_EXAMPLE(id) {
 export async function SEND_OTP(body) {
     return await postData("" , ""  , 'user/loginRegister/sendOtp', body);
 }
+
+export async function VERIFY_OTP(body) {
+    return await postData("" , ""  , 'user/loginRegister/verifyOtp', body);
+}
+
+export async function FINISH_REGISTRATION(body) {
+    return await postData("" , ""  , 'user/loginRegister/finishRegistration', body);
+}
+
+export async function GET_CATEGORIES(query) {
+    return await getData("" , ""  , 'admin/categories' + (query ? '?'+query : ''));
+}

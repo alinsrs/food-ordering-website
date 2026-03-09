@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import Icon from "@mdi/react";
-import { mdiClose } from "@mdi/js";
+import {useEffect, useRef} from "react";
+
 
 export default function Modal({
                                   isOpen,
@@ -24,6 +23,15 @@ export default function Modal({
         }
     }, [isOpen]);
 
+    useEffect(() => {
+        const handler = (e) => {
+            if (e.key === "Escape" && isOpen) onClose();
+        };
+        window.addEventListener("keydown", handler);
+        return () => window.removeEventListener("keydown", handler);
+    }, [isOpen, onClose]);
+
+
     const handleBackdropClick = (e) => {
         if (e.target === dialogRef.current) {
             onClose();
@@ -33,28 +41,22 @@ export default function Modal({
     return (
         <dialog
             ref={dialogRef}
-            onClick={handleBackdropClick}
             className="p-0 border-none bg-background-1 backdrop:bg-black/40"
         >
-            <div className="fixed inset-0 flex items-end md:items-center justify-center">
+            <div className="fixed inset-0 flex items-end md:items-center justify-center" onClick={onClose}>
                 <div
-                    className="
-            modal-panel
-            w-full h-full md:h-auto
-            md:max-w-md
-            bg-background-1
-            md:rounded-2xl
-            p-6
-            relative
-          "
+                    className="modal-panel w-full h-full md:h-auto
+                                md:max-w-md bg-background-1
+                                md:rounded-2xl p-6 relative"
+                    onClick={(e) => e.stopPropagation()}
                 >
-                    {/* Close Button */}
-                    <button
-                        onClick={onClose}
-                        className="absolute text-text-6 top-4 left-4 z-10 cursor-pointer"
-                    >
-                        <Icon path={mdiClose} size={1} />
-                    </button>
+                    {/*/!* Close Button *!/*/}
+                    {/*<button*/}
+                    {/*    onClick={onClose}*/}
+                    {/*    className="absolute text-text-6 top-4 right-4 z-10 cursor-pointer"*/}
+                    {/*>*/}
+                    {/*    <Icon path={mdiClose} size={1}/>*/}
+                    {/*</button>*/}
 
                     {children}
                 </div>

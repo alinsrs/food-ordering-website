@@ -14,7 +14,7 @@ export default function Footer() {
 
 
     return (
-        <footer className="w-full bg-primary-default fixed bottom-0">
+        <footer className="w-full bg-primary-default relative mt-auto z-40 border-t shadow-xl">
             <div className="max-w-480 mx-auto px-4 md:px-14 py-10">
                 <div className="grid  gap-8 sm:grid-cols-2 lg:grid-cols-4">
                     <div className="flex flex-col gap-3">

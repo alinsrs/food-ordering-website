@@ -3,6 +3,7 @@
 import {useState, useEffect} from "react";
 import Icon from "@mdi/react";
 import {mdiImagePlusOutline} from "@mdi/js";
+import {getUrl} from "@/lib/helper";
 
 
 export default function CategoryForm({
@@ -34,6 +35,8 @@ export default function CategoryForm({
             });
         }
     }, [mode, initialData]);
+
+
 
     const handleChange = (e) => {
         const {name, value} = e.target;
@@ -68,6 +71,13 @@ export default function CategoryForm({
                 <label
                     className="relative cursor-pointer bg-background-3 text-text-6 p-1 mx-auto rounded-md hover:bg-background-2 transition">
 
+                    <input
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImage}
+                        className="hidden"
+                    />
+
                     {!form.preview && (
                         <Icon path={mdiImagePlusOutline} size={3}/>
                     )}
@@ -75,7 +85,7 @@ export default function CategoryForm({
                     {form.preview && (
                         <>
                             <img
-                                src={form.preview}
+                                src={getUrl(form.preview)}
                                 alt="preview"
                                 className="w-28 aspect-square object-cover rounded-md border border-background-3"
                             />
@@ -93,13 +103,6 @@ export default function CategoryForm({
                             </button>
                         </>
                     )}
-
-                    <input
-                        type="file"
-                        accept="image/*"
-                        onChange={handleImage}
-                        className="hidden"
-                    />
                 </label>
 
                 برای
@@ -148,8 +151,8 @@ export default function CategoryForm({
                     onChange={handleChange}
                     className="w-full p-3 rounded-md bg-background-2 text-text-6 outline-none"
                 >
-                    <option value="active">فعال</option>
-                    <option value="inactive">غیرفعال</option>
+                    <option value="ENABLED">فعال</option>
+                    <option value="DISABLED">غیرفعال</option>
                 </select>
             </div>
 

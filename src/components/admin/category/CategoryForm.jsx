@@ -1,14 +1,15 @@
 "use client";
 
-import {useState, useEffect} from "react";
+import {useState, useEffect, useRef} from "react";
 import Icon from "@mdi/react";
 import {mdiImagePlusOutline} from "@mdi/js";
 import {getUrl} from "@/lib/helper";
+import {ADD_NEW_CATEGORY, EDIT_CATEGORY} from "@/lib/endPoints/endPoints";
 
 
 export default function CategoryForm({
                                          mode = "create", // "create" | "edit"
-                                         initialData = {},
+                                         initialData = {}, // equals to category details we were receiving in prop
                                          parents = [],
                                          loading = false,
                                          onSubmit,
@@ -16,11 +17,15 @@ export default function CategoryForm({
     const [form, setForm] = useState({
         title: "",
         about: "",
-        parent: "",
+        parentId: "",
         status: "active",
         image: null,
         preview: null,
     });
+
+    const formRef = useRef(null);
+    const categoryImageRef = useRef(null);
+    const [categoryImage, setCategoryImage] = useState("");
 
     // Fill form when editing
     useEffect(() => {
@@ -38,10 +43,73 @@ export default function CategoryForm({
 
 
 
+    // check what changes in form and write in it
     const handleChange = (e) => {
         const {name, value} = e.target;
         setForm((prev) => ({...prev, [name]: value}));
     };
+
+    const handleSubmitCreate = async (e) => {
+        e.preventDefault();
+
+        if (!formRef.current) return;
+
+        const formData = new FormData(formRef.current);
+        if (!formData.get("image").size) {
+            formData.delete("image");
+        }
+
+        try {
+            await ADD_NEW_CATEGORY(formData);
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+    const handleSubmitEdit = async (e) => {
+        e.preventDefault();
+
+        // to check form is not empty(null) -> if null prevent early
+        if (!formRef.current) return;
+
+        const formData = new FormData(formRef.current);
+
+        for (const key in form) {
+
+            if (key === 'preview') continue;
+
+            // handling for the image file
+            if (key === 'image') {
+                // Send the file only if it actually changed
+                if (!(form[key] instanceof File) && form[key] === initialData[key]) {
+                    formData.delete(key);
+                }
+                continue;
+            }
+
+            // For every other key, compare to the original value
+            if (form[key] === initialData[key]) {
+                formData.delete(key);   // remove unchanged field
+            }
+        }
+
+        try {
+            await EDIT_CATEGORY(formData);
+        } catch (error) {
+            console.error(error);
+        }
+    };
+
+
+    const handleCategoryImageChange = (e) => {
+        if (e) {
+            setCategoryImage(getUrl(e.target.files[0]));
+        } else {
+            setCategoryImage(getUrl(''))
+            categoryImageRef.current.value = null;
+        }
+    }
+
 
     const handleImage = (e) => {
         const file = e.target.files[0];
@@ -56,14 +124,15 @@ export default function CategoryForm({
         }));
     };
 
-    const handleSubmit = (e) => {
-        e.preventDefault();
-        onSubmit?.(form);
-    };
+    // const handleSubmit = (e) => {
+    //     e.preventDefault();
+    //     onSubmit?.(form);
+    // };
 
     return (
         <form
-            onSubmit={handleSubmit}
+            ref={formRef}
+            onSubmit={(mode === "create" ? handleSubmitCreate : handleSubmitEdit)}
             className="bg-background-1 p-6 rounded-xl space-y-6"
         >
             {/* Image Upload */}
@@ -73,6 +142,8 @@ export default function CategoryForm({
 
                     <input
                         type="file"
+                        name="image"
+                        ref={categoryImageRef}
                         accept="image/*"
                         onChange={handleImage}
                         className="hidden"
@@ -95,6 +166,9 @@ export default function CategoryForm({
                                 type="button"
                                 onClick={(e) => {
                                     e.preventDefault();
+                                    stopPropagation();
+                                    handleCategoryImageChange(null)
+                                    setCategoryImage(null);
                                     setForm({...form, preview: null, image: null});
                                 }}
                                 className="absolute -top-2 -right-2 bg-red-500 text-white cursor-pointer w-6 h-6 rounded-full flex items-center justify-center text-sm shadow-md hover:bg-red-600"
@@ -128,7 +202,7 @@ export default function CategoryForm({
             <div>
                 <label className="block mb-2 text-text-6">دسته والد</label>
                 <select
-                    name="parent"
+                    name="parentId"
                     value={form.parent}
                     onChange={handleChange}
                     className="w-full p-3 rounded-md bg-background-2 text-text-6 outline-none"
@@ -172,6 +246,7 @@ export default function CategoryForm({
             {/* Submit */}
             <button
                 disabled={loading}
+                type={"submit"}
                 className="bg-primary-default text-text-6 px-6 py-2 rounded-md cursor-pointer disabled:opacity-50"
             >
                 {loading

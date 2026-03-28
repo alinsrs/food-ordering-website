@@ -1,21 +1,29 @@
 import "../globals.css";
 import Providers from "@/app/providers";
 
+
+import UserPanelWrapper from "@/components/user/userPanelWrapper";
+
 export const metadata = {
     title: "Food ordering User",
     description: "User panel of food ordering website",
 };
 
-export default function AdminLayout({ children }) {
+export default function AdminLayout({addresses, orders, profile, dashboard}) {
+
     return (
-            <html lang="fa">
-            <body
-                    className="dark bg-background-1 text-text-6" style={{direction: "rtl"}}
-            >
-            <Providers>
-                {children}
-            </Providers>
-            </body>
-            </html>
+
+        <Providers>
+            <div>
+                <UserPanelWrapper
+                    addressesComponent={addresses}
+                    ordersComponent={orders}
+                    profileComponent={profile}
+                    dashboardComponent={dashboard}
+                />
+
+            </div>
+        </Providers>
+
     );
 }

@@ -28,8 +28,21 @@ export async function VERIFY_OTP(body) {
     return await postData("" , ""  , 'user/loginRegister/verifyOtp', body);
 }
 
+export async function VERIFY_PASSWORD(body) {
+    return await postData("" , ""  , 'user/loginRegister/loginWithPassword', body);
+}
+
 export async function FINISH_REGISTRATION(body) {
     return await postData("" , ""  , 'user/loginRegister/finishRegistration', body);
+}
+
+
+export async function ADD_NEW_CATEGORY(body) {
+    return await postData("", "", 'admin/categories', body);
+}
+
+export async function EDIT_CATEGORY(body) {
+    return await postData("", "", 'admin/updateCategories', body);
 }
 
 export async function GET_CATEGORIES(query) {

@@ -23,7 +23,7 @@ export default function AdminCategoriesPage() {
     };
 
     return (
-        <div className="flex flex-col my-10 gap-4">
+        <div className="w-full max-w-480 mx-auto flex flex-col my-10 gap-4">
             <div className="w-[80%] mx-auto">
                 <button
                     className="float-end px-3 py-2 bg-primary-default rounded-md text-text-6 cursor-pointer font-bold"
@@ -32,28 +32,7 @@ export default function AdminCategoriesPage() {
                 </button>
             </div>
             <div className="mx-auto w-[80%]">
-                <CategoryList editCategoryHandler={editCategoryHandler}
-                              categories={[
-                                  {
-                                      id: 1,
-                                      title: "فست فود",
-                                      image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjfS221lxU-G935jMHA_BhLy_13P6pnQ3MWA&s",
-                                      about:
-                                          "انواع غذاهای سریع و خوشمزه شامل برگر، پیتزا و ساندویچ.",
-                                      parentId: null,
-                                      status: "active",
-                                  },
-                                  {
-                                      id: 2,
-                                      title: "پیتزا",
-                                      image: "https://p7.hiclipart.com/preview/56/985/252/pizza-margherita-sushi-pizza-pizza-delivery-pizza-thumbnail.jpg",
-                                      about:
-                                          "پیتزاهای ایتالیایی با مواد تازه و طعم خاص.",
-                                      parentId: "فست فود",
-                                      status: "inactive",
-                                  },
-                              ]}
-                />
+                <CategoryList editCategoryHandler={editCategoryHandler}/>
             </div>
 
             <Modal isOpen={formOpen}

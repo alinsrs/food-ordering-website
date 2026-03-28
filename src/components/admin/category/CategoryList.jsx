@@ -1,13 +1,19 @@
 "use client";
 
-import {GET_CATEGORIES} from "@/lib/endPoints/endPoints";
 import {useEffect, useState} from "react";
 
+
+import {getUrl} from "@/lib/helper";
+import {GET_CATEGORIES} from "@/lib/endPoints/endPoints";
+
+
+import Modal from "@/components/Modal";
+import CategoryForm from "@/components/admin/category/CategoryForm";
+
 export default function CategoryList({
-                                         categories,
                                          onEdit,
                                          onDelete,
-                                         editCategoryHandler
+
                                      }) {
     const truncate = (text, max = 60) => {
         if (!text) return "-";
@@ -17,6 +23,10 @@ export default function CategoryList({
     };
 
     const [categoriesList, setCategoriesList] = useState([])
+    const [selectedCategory, setSelectedCategory] = useState(null);
+    const [formMode, setFormMode] = useState({});
+    const [formOpen, setFormOpen] = useState(false);
+
 
     useEffect(() => {
         GET_CATEGORIES().then(data => {
@@ -24,6 +34,12 @@ export default function CategoryList({
         })
     }, []);
 
+
+    const editCategoryHandler = (category) => {
+        setSelectedCategory(category);
+        setFormMode("edit");
+        setFormOpen(true);
+    };
 
     return (
         <div className="overflow-x-auto bg-background-1 rounded-xl shadow border border-background-3">
@@ -59,7 +75,7 @@ export default function CategoryList({
                         <td className="p-4 min-w-24 md:min-w-30">
                             {cat.image ? (
                                 <img
-                                    src={'http://192.168.1.4/food-ordering/' + cat.image}
+                                    src={getUrl(cat.image)}
                                     alt={cat.title}
                                     className="w-12 h-12 object-cover rounded-md border border-background-3"
                                 />
@@ -86,7 +102,7 @@ export default function CategoryList({
                         <td className="p-4 min-w-24 md:min-w-30">
                 <span
                     className={`px-3 py-2 rounded-full text-xs font-medium ${
-                        cat.status === "ENABLED" 
+                        cat.status === "ENABLED"
                             ? "bg-green-100 text-green-600"
                             : "bg-red-100 text-red-600"
                     }`}
@@ -120,6 +136,19 @@ export default function CategoryList({
                 ))}
                 </tbody>
             </table>
+
+            <Modal isOpen={formOpen}
+                   onClose={() => {
+                       setFormOpen(false);
+                       setSelectedCategory(null);
+                   }}
+                   title="دسته بندی"
+                   className="max-w-md">
+                <CategoryForm mode={ formMode }
+                              key={selectedCategory?.id}
+                              initialData={selectedCategory}
+                ></CategoryForm>
+            </Modal>
         </div>
     );
 }

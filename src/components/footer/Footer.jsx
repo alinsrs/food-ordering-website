@@ -1,8 +1,14 @@
+"use client";
+
 import {useState} from "react";
+
+
 import Icon from "@mdi/react";
 import {mdiSendVariantOutline, mdiInstagram, mdiWhatsapp} from '@mdi/js';
-import TextAreaOrangeBG from "@/components/inputs/TextAreaOrangeBG";
-import TextInputOrangeBG from "@/components/inputs/textInputOrangeBG";
+
+
+import FloatingTextInput from "@/components/inputs/FloatingTextInput";
+import FloatingTextAreaInput from "@/components/inputs/FloatingTextAreaInput";
 
 
 export default function Footer() {
@@ -70,37 +76,45 @@ export default function Footer() {
                     <div className="hidden md:flex flex-col col-span-2 gap-6">
                         <strong className="text-text-6 font-bold text-xl">پیام به پشتیبانی</strong>
                         <form className="grid grid-cols-2 gap-5">
-                            <div className="flex flex-col gap-5 justify-between">
+                            <div className="flex flex-col gap-2 justify-between">
 
-                                <TextInputOrangeBG isRequired={true}
-                                           label="نام و نام خانوادگی"
-                                           value={name}
-                                           onChange={(e) => setName(e.target.value)}
-                                           error="وارد کردن نام الزامیست"
-                                ></TextInputOrangeBG>
+                                <FloatingTextInput
+                                    isRequired={true}
+                                    isBgOrange={true}
+                                    label="نام و نام خانوادگی"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    error="وارد کردن نام الزامیست"
+                                ></FloatingTextInput>
 
-                                <TextInputOrangeBG isRequired={true}
-                                           label="شماره تماس"
-                                           value={phone}
-                                           onChange={(e) => setPhone(e.target.value)}
-                                           error="وارد کردن شماره تماس الزامیست"
-                                ></TextInputOrangeBG>
+                                <FloatingTextInput
+                                    isRequired={true}
+                                    isBgOrange={true}
+                                    label="شماره تماس"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    error="وارد کردن شماره تماس الزامیست"
+                                ></FloatingTextInput>
 
-                                <TextInputOrangeBG isRequired={false}
-                                           label="ایمیل"
-                                           value={email}
-                                           onChange={(e) => setEmail(e.target.value)}
-                                ></TextInputOrangeBG>
+                                <FloatingTextInput
+                                    isRequired={false}
+                                    isBgOrange={true}
+                                    label="ایمیل"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                ></FloatingTextInput>
                             </div>
                             <div className="flex flex-col gap-5 justify-between">
-                                <TextAreaOrangeBG isRequired={true}
-                                          label="متن پیام شما"
-                                          value={messageText}
-                                          onChange={(e) => setMessageText(e.target.value)}
-                                          error="وارد کردن متن پیام الزامیست."
-                                          ></TextAreaOrangeBG>
+                                <FloatingTextAreaInput
+                                    isRequired={true}
+                                    isBgOrange={true}
+                                    label="متن پیام شما"
+                                    value={messageText}
+                                    onChange={(e) => setMessageText(e.target.value)}
+                                    error="وارد کردن متن پیام الزامیست."
+                                ></FloatingTextAreaInput>
 
-                                <button className="float-end border-2 p-2.5 rounded-md">
+                                <button className="float-end border-2 h-14 p-2.5 rounded-md">
                                     ارسال پیام
                                 </button>
                             </div>

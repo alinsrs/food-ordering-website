@@ -1,13 +1,16 @@
 "use client";
 
+import {useEffect, useState} from "react";
 import {getUrl} from "@/lib/helper";
 
 export default function RestaurantsList({
-                                         restaurants,
-                                         onEdit,
-                                         onDelete,
-                                         editRestaurantHandler
-                                     }) {
+                                            restaurants,
+                                            onEdit,
+                                            onDelete,
+                                            editRestaurantHandler,
+                                        }) {
+
+
     const truncate = (text, max = 60) => {
         if (!text) return "-";
         return text.length > max
@@ -15,8 +18,18 @@ export default function RestaurantsList({
             : text;
     };
 
+    useEffect(() => {
+        if (!restaurants) {
+            throw new Error('اتصال اینترنت خود را چک کنید.')
+        }
+        if (restaurants.length === 0) {
+            throw new Error('رستورانی وجود ندارد.')
+        }
+    }, []);
+
+
     return (
-        <div className="overflow-x-auto bg-background-1 rounded-xl shadow border border-background-3">
+        <div className="overflow-x-auto w-full bg-background-1 rounded-xl shadow border border-background-3">
             <table className="w-full text-sm text-right">
                 <thead className="bg-background-3 text-text-6">
                 <tr>
@@ -81,7 +94,7 @@ export default function RestaurantsList({
                         {/* Status */}
                         <td className="p-4">
                 <span
-                    className={`px-3 py-2 rounded-full text-xs font-medium ${
+                    className={`w-full px-3 py-2 rounded-full text-xs font-medium ${
                         restaurant.status === "active"
                             ? "bg-green-100 text-green-600"
                             : "bg-red-100 text-red-600"

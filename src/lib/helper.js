@@ -7,3 +7,8 @@ export function getUrl (file) {
     else
         return URL.createObjectURL(file)
 }
+
+
+export async function getUserAuthStatus() {
+
+}

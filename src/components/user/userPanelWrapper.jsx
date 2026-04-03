@@ -9,8 +9,8 @@ export default function UserPanelWrapper({ addressesComponent, ordersComponent, 
     const [activeView, setActiveView] = useState('dashboard');
 
     return (
-        <div className="w-[80%] max-w-480 mx-auto bg-background-2 rounded-lg drop-shadow flex">
-            <div className="w-[15%]">
+        <div className="w-[90%] xl:w-[80%] max-w-480 mx-auto bg-background-2 rounded-lg drop-shadow flex flex-col md:flex-row">
+            <div className="w-full min-w-60 md:flex-1">
                 <AsideNav activeView={activeView} onViewChanged={setActiveView}></AsideNav>
             </div>
 

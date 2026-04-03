@@ -3,8 +3,8 @@
 export default function AsideNav({activeView, onViewChanged}) {
 
     return (
-        <aside className="w-full flex flex-col p-4 border-l">
-            <h2 className="text-xl bg-background-3 text-text-6 font-bold p-3 rounded-md">
+        <aside className="w-full h-full flex flex-col p-4 border-b md:border-b-0 md:border-l">
+            <h2 className="text-xl bg-background-3 text-text-6 font-bold p-3 rounded-md whitespace-nowrap">
                 پنل کاربری
             </h2>
             <nav>

@@ -76,7 +76,7 @@ export default function Footer() {
                     <div className="hidden md:flex flex-col col-span-2 gap-6">
                         <strong className="text-text-6 font-bold text-xl">پیام به پشتیبانی</strong>
                         <form className="grid grid-cols-2 gap-5">
-                            <div className="flex flex-col gap-2 justify-between">
+                            <div className="flex flex-col gap-4 justify-between">
 
                                 <FloatingTextInput
                                     isRequired={true}

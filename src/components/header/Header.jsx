@@ -71,19 +71,24 @@ export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
                             <Icon path={mdiCartOutline} size={0.9} className="text-primary-default cursor-pointer"/>
                         </div>
                         <div className="flex p-1.5 min-w-4 aspect-square bg-primary-default/20 rounded-md">
-                            <button onClick={() => {
-                                if (isAuthenticated) {
-                                    alert('user is login')
-                                } else {
+                            {isAuthenticated && <Link href="/user">
+                                <Icon
+                                    path={mdiAccountOutline}
+                                    size={0.9}
+                                    className="text-primary-default cursor-pointer"
+                                />
+                            </Link>}
+
+                            {!isAuthenticated && (<button onClick={() => {
                                     onAccountClick(true);
-                                }
                             }}>
                                 <Icon
                                     path={mdiAccountOutline}
                                     size={0.9}
                                     className="text-primary-default cursor-pointer"
                                 />
-                            </button>
+                            </button>)}
+
                         </div>
                     </div>
                 </div>

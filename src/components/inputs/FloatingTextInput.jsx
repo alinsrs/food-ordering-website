@@ -44,9 +44,9 @@ export default function FloatingTextInput({
         <>
             <div
                 className={`w-full min-h-14 inline-flex flex-col relative font-bold z-10 ${(isRequired && touched && !hasValue) ? errorClass : successClass}`}>
-                <label className={`origin-bottom-right max-w-[calc(100%-24px)] pointer-events-none z-20
+                <label className={`origin-bottom-right max-w-[calc(100%-24px)] pointer-events-none z-20 text-sm
                                    whitespace-nowrap absolute transition-all ease-in-out overflow-hidden
-                                   ${(isFocused || hasValue) ? "scale-100 -translate-x-6.5 -translate-y-4" : "-translate-x-4 translate-y-3.5 scale-125"}  
+                                   ${(isFocused || hasValue) ? "scale-100 -translate-x-7 -translate-y-3" : "-translate-x-4.5 translate-y-4.5 scale-115"}  
                                    `}>
                     {label}
                 </label>
@@ -64,12 +64,12 @@ export default function FloatingTextInput({
                             setTouched(true);
                         }}
                         onChange={onChange}
-                        className={`mt-auto mb-auto h-full text-text-6 w-full bg-transparent focus:outline-none ${hasValue || isFocused ? "placeholder:visible" : "placeholder:invisible"}`}/>
+                        className={`mt-auto mb-auto h-full text-text-6 text-sm w-full bg-transparent focus:outline-none ${hasValue || isFocused ? "placeholder:visible" : "placeholder:invisible"}`}/>
                     <fieldset className={`border-2 absolute -top-1 bottom-0 right-0 left-0 pointer-events-none
                                           rounded-lg overflow-hidden border-solid p-0
                                           ${isRequired && touched && !hasValue ? errorClass : successClass}`}>
                         <legend
-                            className={`max-w-full h-2 invisible ${isFocused || hasValue ? "w-auto px-2 mx-4" : "w-0"}`}>
+                            className={`max-w-full h-2 invisible text-sm ${isFocused || hasValue ? "w-auto px-2.5 mx-4" : "w-0"}`}>
                             {label}
                         </legend>
                     </fieldset>

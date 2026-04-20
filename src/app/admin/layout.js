@@ -1,21 +1,26 @@
 import "../globals.css";
 import Providers from "@/app/providers";
+import AdminAsideMenu from "@/components/admin/asideMenu/adminAsideMenu";
 
 export const metadata = {
-  title: "Food ordering Admin",
-  description: "Admin panel of food ordering website",
+    title: "Food ordering Admin",
+    description: "Admin panel of food ordering website",
 };
 
-export default function AdminLayout({ children }) {
+export default function AdminLayout({children}) {
     return (
-        <html lang="fa">
-        <body
-            className="dark bg-background-1 text-text-6" style={{direction: "rtl"}}
-        >
+
         <Providers>
-            {children}
+            <div className="w-full flex grow gap-5 p-5">
+                <div className="w-1/6 bg-background-2 rounded-xl">
+                    <AdminAsideMenu />
+                </div>
+
+                <div
+                    className="w-full bg-background-2 rounded-xl p-5">
+                        {children}
+                </div>
+            </div>
         </Providers>
-        </body>
-        </html>
     );
 }

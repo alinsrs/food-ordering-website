@@ -30,7 +30,7 @@ export default function AdminContactUsPage() {
     ]
 
     return (
-        <div className="w-full max-w-480 flex flex-col items-center justify-center my-10 gap-4 mx-auto">
+        <div className="w-full flex flex-col items-center justify-center my-10 gap-4 mx-auto">
             <div className="w-[80%] mx-auto flex justify-center items-center">
                 <ContactUsList requests={requests}></ContactUsList>
             </div>

@@ -31,8 +31,8 @@ export default function AdminUsersPage() {
     ]
 
     return (
-    <div className="w-full max-w-480 flex flex-col items-center justify-center my-10 gap-4 mx-auto">
-        <UsersList users={users}></UsersList>
-    </div>
-  );
+            <div>
+                <UsersList users={users}></UsersList>
+            </div>
+    );
 }

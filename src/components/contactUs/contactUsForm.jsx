@@ -12,7 +12,7 @@ export default function ContactUsForm() {
 
 
     return (
-        <form className="bg-background-2 flex flex-col gap-6 p-8 rounded-lg">
+        <form className="bg-background-2 flex flex-col gap-6 p-8 rounded-l-lg">
             <FloatingTextInput name="name"
                                label="نام و نام خانوادگی"
                                isRequired={true}

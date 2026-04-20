@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import Icon from "@mdi/react";
 import {
     mdiContacts,
@@ -7,9 +9,8 @@ import {
     mdiPhone,
     mdiPost
 } from "@mdi/js";
+
 import ContactCard from "@/components/contactUs/ContactCard";
-import Image from "next/image";
-import FloatingTextInput from "@/components/inputs/FloatingTextInput";
 import ContactUsForm from "@/components/contactUs/contactUsForm";
 
 export default function ContactUsPage() {
@@ -64,7 +65,7 @@ export default function ContactUsPage() {
                         </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div className="w-[85%]  grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                         {contactsInfo.map((contactItem) => {
                             return (
                                 <ContactCard contactInfo={contactItem} key={contactItem.title}> </ContactCard>
@@ -74,7 +75,7 @@ export default function ContactUsPage() {
                     </div>
                 </div>
 
-                <div className="flex flex-col gap-4 items-center justify-center">
+                <div className="w-[85%] mx-auto flex flex-col gap-4 items-center justify-center">
                     <div className="rounded-full p-4 bg-background-3">
                         <Icon path={mdiEmailArrowLeft} size={2}/>
                     </div>
@@ -87,13 +88,13 @@ export default function ContactUsPage() {
                             سوالی دارید؟ تیم پشتیبانی ما آماده پاسخگویی به شماست.
                         </p>
                     </div>
-                    <div className="w-full aspect-auto grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="w-full h-full bg-background-3 p-3 rounded-lg ">
-                            <div className='w-full h-full relative'>
-                                <Image src={`/support.png`} alt={`پشتیبانی`} fill></Image>
+                    <div className="w-full aspect-auto grid grid-cols-1 lg:grid-cols-2">
+                        <div className="hidden lg:block w-full h-full bg-background-3 p-5 pl-0 rounded-r-lg ">
+                            <div className="w-full h-full relative">
+                                <Image src={`/support.png`} alt={`پشتیبانی`} fill={true} className="rounded-r-lg"></Image>
                             </div>
                         </div>
-                        <div className="w-full bg-background-3 p-3 rounded-lg relative">
+                        <div className="w-full bg-background-3 p-5 lg:pr-0 rounded-l-lg relative">
                             <ContactUsForm/>
                         </div>
                     </div>

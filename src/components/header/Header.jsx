@@ -9,6 +9,7 @@ import {mdiMagnify, mdiCartOutline, mdiAccountOutline, mdiMenu, mdiClose} from '
 
 
 import SearchField from "@/components/inputs/SearchField";
+import Navigation from "@/components/header/navigation";
 
 
 export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
@@ -46,20 +47,7 @@ export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
                     </div>
 
                     {/*menu - list*/}
-                    <nav id="menuContainer" className="hidden md:flex">
-                        <ul className="flex items-center gap-6">
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <Link href="/" className="cursor-pointer">صفحه اصلی</Link></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <Link href="/restaurants" className="cursor-pointer">رستوران‌ها</Link></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <Link href="/loginRegister" className="cursor-pointer">ثبت نام</Link></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <Link href="/aboutUs" className="cursor-pointer">درباره ما</Link></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <Link href="/contactUs" className="cursor-pointer">تماس با ما</Link></li>
-                        </ul>
-                    </nav>
+                    <Navigation></Navigation>
 
                     {/*icons : login, search, cart*/}
                     <div id="actionsContainer" className="flex items-center justify-end gap-4">

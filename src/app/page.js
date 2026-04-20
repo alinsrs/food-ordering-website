@@ -4,8 +4,7 @@ import {useState} from "react";
 
 import FoodGrid1 from "@/components/cards/FoodGrid1";
 import FoodCategoryGrid1 from "@/components/cards/FoodCategoryGrid1";
-import FloatingTextInput from "@/components/inputs/FloatingTextInput";
-import FloatingTextAreaInput from "@/components/inputs/FloatingTextAreaInput";
+
 
 export default function LandingPage() {
     const [name, setName] = useState("");

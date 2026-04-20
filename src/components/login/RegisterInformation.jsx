@@ -28,7 +28,7 @@ export default function RegisterInformation({setAuthOpen}) {
         if (!formRef.current) return;
 
         const formData = new FormData(formRef.current);
-        if (!formData.get("profileImage").size) {
+        if (!formData.get("profileImage")?.size) {
             formData.delete("profileImage");
         }
 
@@ -56,47 +56,43 @@ export default function RegisterInformation({setAuthOpen}) {
                 تکمیل اطلاعات
             </h2>
             <form ref={formRef} className="flex flex-col gap-6" onSubmit={handleSubmit}>
-                <div className="flex flex-col items-center justify-center gap-4 text-text-5">
+                {/* Image Upload */}
+                <div className="flex flex-col items-center gap-4 text-text-5">
                     <label
                         className="relative cursor-pointer bg-background-3 text-text-6 p-1 mx-auto rounded-md hover:bg-background-2 transition">
 
                         <input
                             type="file"
-                            ref={profileImageRef}
                             name="profileImage"
+                            ref={profileImageRef}
                             accept="image/*"
-                            className="hidden"
                             onChange={handleProfileInputChange}
+                            className="hidden"
                         />
 
-                        {!profileImage && (
-                            <Icon path={mdiImagePlusOutline} size={3}/>
-                        )}
+                        {!profileImage && (<Icon path={mdiImagePlusOutline} size={3}/>)}
 
-                        {profileImage && (
-                            <>
-                                <img
-                                    src={getUrl(profileImage)}
-                                    className="w-28 aspect-square object-cover rounded-md border border-background-3"
-                                />
+                        {profileImage && (<>
+                            <img
+                                src={profileImage}
+                                alt="preview"
+                                className="w-28 aspect-square object-cover rounded-md border border-background-3"
+                            />
 
-                                {/* Clear Button */}
-                                <button
-                                    type="button"
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        e.stopPropagation();
-                                        handleProfileInputChange(null)
-                                        setProfileImage(null);
-                                    }}
-                                    className="absolute -top-2 -right-2 bg-red-500 text-white cursor-pointer w-6 h-6 rounded-full
-                                        flex items-center justify-center text-sm shadow-md hover:bg-red-600"
-                                >
-                                    ✕
-                                </button>
-                            </>
-                        )}
-
+                            {/* Clear Button */}
+                            <button
+                                type="button"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    setForm((prev) => ({
+                                        ...prev, image: null, preview: null
+                                    }));
+                                }}
+                                className="absolute -top-2 -right-2 bg-red-500 text-white cursor-pointer w-6 h-6 rounded-full flex items-center justify-center text-sm shadow-md hover:bg-red-600"
+                            >
+                                ✕
+                            </button>
+                        </>)}
                     </label>
 
                     برای

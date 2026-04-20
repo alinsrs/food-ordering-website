@@ -1,82 +1,100 @@
-"use client"
+"use client";
 
-import {useState} from "react";
-
+import {useEffect, useState} from "react";
 
 import Modal from "@/components/Modal";
 import RestaurantsList from "@/components/admin/restaurants/RestaurantsList";
 import RestaurantsForm from "@/components/admin/restaurants/RestaurantsForm";
+import {GET_RESTAURANTS} from "@/lib/endPoints/endPoints";
 
 export default function AdminSellersPage() {
-    const [formMode, setFormMode] = useState("");
+    const [restaurants, setRestaurants] = useState([]);
+    const [formMode, setFormMode] = useState("create");
     const [formOpen, setFormOpen] = useState(false);
     const [selectedRestaurant, setSelectedRestaurant] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(false);
+    const [errorMsg, setErrorMsg] = useState(null);
 
-    const createRestaurantHandler = () => {
-        setFormOpen(true);
-        setFormMode("create")
+    const fetchRestaurants = async () => {
+        try {
+            setLoading(true);
+            const data = await GET_RESTAURANTS();
+            setRestaurants(data.data);
+        } catch (err) {
+            setError(err);
+            console.log(err);
+            setErrorMsg(err);
+        } finally {
+            setLoading(false);
+        }
     };
 
-    const restaurants = [
-        {
-            id: 1,
-            title: "فست فود",
-            image: "/image.png",
-            about:
-                "انواع غذاهای سریع و خوشمزه شامل برگر، پیتزا و ساندویچ.",
-            address: "تبریز، ولیعصر، خیابان پروین اعتصامی، پلاک ۳",
-            phoneNumber: "09144787269",
+    useEffect(() => {
+        fetchRestaurants();
+    }, []);
 
-            status: "active",
-        },
-        {
-            id: 2,
-            title: "پیتزا",
-            image: "/foodPicture.png",
-            about:
-                "پیتزاهای ایتالیایی با مواد تازه و طعم خاص.",
-            address: "تبریز، منظریه، سلیمان خاطر، روبروی آتش نشانی",
-            phoneNumber: "09144787269",
-            status: "inactive",
-        },
-    ]
+    const createRestaurantHandler = () => {
+        setSelectedRestaurant(null);
+        setFormMode("create");
+        setFormOpen(true);
+    };
 
     const editRestaurantHandler = (restaurant) => {
         setSelectedRestaurant(restaurant);
         setFormMode("edit");
         setFormOpen(true);
     };
-    return (
 
-        <div>
-            <div className="w-full max-w-480 mx-auto flex flex-col my-10 gap-4">
-                <div className="w-[80%] mx-auto">
+    return (
+        <>
+            <div className="w-full mx-auto flex flex-col my-10 gap-4">
+                <div>
                     <button
                         className="float-end px-3 py-2 bg-primary-default rounded-md text-text-6 cursor-pointer font-bold"
-                        onClick={createRestaurantHandler}>
+                        onClick={createRestaurantHandler}
+                    >
                         افزودن رستوران
                     </button>
                 </div>
-                <div className="mx-auto w-[80%]">
-                    <RestaurantsList editRestaurantHandler={editRestaurantHandler}
-                        restaurants={restaurants}
-                    />
 
+                <div className="min-w-50">
+                    {loading && <div className="text-center text-3xl font-bold">در حال دریافت لیست رستوران ها</div>}
+
+                    {error &&
+                        <div className="w-full">
+                            <div className="text-center text-3xl font-bold text-error-1 p-2">خطا در دریافت اطلاعات</div>
+                            <p>{errorMsg.error}</p>
+                        </div>}
+
+                    {!loading && !error && (
+                        <RestaurantsList
+                            restaurants={restaurants}
+                            editRestaurantHandler={editRestaurantHandler}
+                            fetchRestaurants={fetchRestaurants}
+                        />
+                    )}
                 </div>
 
-                <Modal isOpen={formOpen}
-                       onClose={() => {
-                           setFormOpen(false);
-                           setSelectedRestaurant(null);
-                       }}
-                       title="اطلاعات رستوران"
-                       className="max-w-md">
-                    <RestaurantsForm mode={formMode}
-                                     key={selectedRestaurant?.id || "create"}
-                                     initialData={selectedRestaurant}
-                    ></RestaurantsForm>
+                <Modal
+                    isOpen={formOpen}
+                    onClose={() => {
+                        setFormOpen(false);
+                        setSelectedRestaurant(null);
+                    }}
+                    title="اطلاعات رستوران"
+                    className="max-w-md"
+                >
+                    <RestaurantsForm
+                        mode={formMode}
+                        initialData={selectedRestaurant}
+                        setFormOpen={setFormOpen}
+                        refreshRestaurants={fetchRestaurants}
+                        key={selectedRestaurant?.id || "create"}
+                    />
                 </Modal>
+
             </div>
-        </div>
+        </>
     );
 }

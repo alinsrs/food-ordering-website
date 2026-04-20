@@ -94,6 +94,16 @@ button {
     cursor: pointer;
 }
 
+    .scrollbar-hide {
+        -ms-overflow-style: none; /* IE & Edge */
+        scrollbar-width: none; /* Firefox */
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none; /* Chrome, Safari */
+    }
+
+
 /* Desktop Fade + Scale */
 @media (min-width: 768px) {
     dialog[open] .modal-panel {

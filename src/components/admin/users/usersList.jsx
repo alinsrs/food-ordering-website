@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function UsersList({users}) {
     return (
         <div className="overflow-x-auto w-full bg-background-1 rounded-xl shadow border border-background-3">
@@ -52,11 +54,11 @@ export default function UsersList({users}) {
                         <td className="p-4">
                             <div className="flex items-center justify-center gap-2">
 
-                                <button
+                                <Link href={`/admin/users/${user.id}`}
                                     className="px-3 py-2 text-xs rounded-md bg-background-3 text-text-6 hover:bg-background-4 transition cursor-pointer"
                                 >
                                     ویرایش
-                                </button>
+                                </Link>
 
                                 <button
                                     className="px-3 py-2 text-xs rounded-md bg-primary-default/10 text-primary-default hover:bg-primary-default/20 transition cursor-pointer"

@@ -24,14 +24,14 @@ export default function AdminCategoriesPage() {
 
     return (
         <div className="w-full max-w-480 mx-auto flex flex-col my-10 gap-4">
-            <div className="w-[80%] mx-auto">
+            <div className="w-[90%] mx-auto">
                 <button
                     className="float-end px-3 py-2 bg-primary-default rounded-md text-text-6 cursor-pointer font-bold"
                     onClick={createCategoryHandler}>
                     افزودن دسته بندی
                 </button>
             </div>
-            <div className="mx-auto w-[80%]">
+            <div className="mx-auto w-[90%]">
                 <CategoryList editCategoryHandler={editCategoryHandler}/>
             </div>
 

@@ -9,12 +9,13 @@ export const metadata = {
     description: "User panel of food ordering website",
 };
 
-export default function AdminLayout({addresses, orders, profile, dashboard}) {
+export default function AdminLayout({children, addresses, orders, profile, dashboard}) {
 
     return (
 
         <Providers>
             <div>
+                {children}
                 <UserPanelWrapper
                     addressesComponent={addresses}
                     ordersComponent={orders}

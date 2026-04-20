@@ -25,7 +25,7 @@ export default function ContactCard({contactInfo}) {
                 {contactInfo.description}
             </p>
 
-            <button className=" w-full py-3 px-4 rounded-lg shadow-lg border border-text-6/40"
+            <button className=" w-full py-3 px-4 rounded-lg shadow-lg border border-text-6/40 wrap-anywhere"
                     onClick={() => copyText(contactInfo.value)}>
                 {contactInfo.value}
             </button>

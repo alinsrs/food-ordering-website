@@ -1,7 +1,7 @@
 import {withAuth} from "@/lib/auth";
 import {NextResponse} from "next/server";
 import {UserService} from "@/services/userService";
-import {getUserIdFromToken, getUserRoleFromToken} from "@/lib/tokenParser";
+import {getUserIdFromToken} from "@/lib/tokenParser";
 
 const userService = new UserService()
 

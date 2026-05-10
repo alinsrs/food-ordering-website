@@ -1,9 +1,11 @@
+export function getUrl(file) {
+    if (file instanceof File) {
+        return URL.createObjectURL(file);   // NEW image
+    }
 
-export function getUrl (file) {
-    if(file.id)
-        return process.env.NEXT_MEDIA_URL + file.path
-    else if(typeof file === 'string')
-        return file
-    else
-        return URL.createObjectURL(file)
+    if (typeof file === 'string') {
+        return process.env.NEXT_PUBLIC_MEDIA_URL + file; // EXISTING image
+    }
+
+    return '';
 }

@@ -58,7 +58,9 @@ export default function Modal({
                     {/*    <Icon path={mdiClose} size={1}/>*/}
                     {/*</button>*/}
 
-                    {children}
+                    <div className="p-6 my-auto max-h-[80vh] overflow-y-auto scrollbar-hide">
+                        {children}
+                    </div>
                 </div>
             </div>
         </dialog>

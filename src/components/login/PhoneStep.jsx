@@ -1,13 +1,18 @@
+
+
 import {SEND_OTP} from "@/lib/endPoints/endPoints";
 import {mdiClose} from "@mdi/js";
 import Icon from "@mdi/react";
+import {useState} from "react";
 
 export default function PhoneStep({phone, setPhone, onSendOTP, setAuthOpen}) {
+
+    const [apiError, setApiError] = useState(null);
 
     const handleSendPhone = () => {
         if (phone.length === 11) {
             SEND_OTP({phoneNumber: phone}).then(result => {
-
+                setApiError(result.error);
                 onSendOTP(result.hasPassword)
             });
         }
@@ -34,6 +39,9 @@ export default function PhoneStep({phone, setPhone, onSendOTP, setAuthOpen}) {
                     className="border rounded-md border-text-6 text-text-6 p-3 text-center outline-none focus:border-2"
                     placeholder="0912..."
                 />
+                {apiError && <p>
+                    {apiError}
+                </p>}
             </div>
 
             <button

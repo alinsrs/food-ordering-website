@@ -1,30 +1,48 @@
 "use client";
 
 import {getUrl} from "@/lib/helper";
+import {DELETE_RESTAURANT, EDIT_RESTAURANTS} from "@/lib/endPoints/endPoints";
+import Link from "next/link";
 
 export default function RestaurantsList({
-                                         restaurants,
-                                         onEdit,
-                                         onDelete,
-                                         editRestaurantHandler
-                                     }) {
+                                            restaurants,
+                                            editRestaurantHandler,
+                                            fetchRestaurants,
+                                        }) {
+
     const truncate = (text, max = 60) => {
         if (!text) return "-";
-        return text.length > max
-            ? text.substring(0, max) + "..."
-            : text;
+        return text.length > max ? text.substring(0, max) + "..." : text;
     };
 
+    const reActiveRestaurant = async (restaurantId) => {
+        if (!confirm("آیا مطمئن هستید؟")) return;
+
+        const formData = new FormData();
+        formData.append("status", "ENABLED");
+
+        await EDIT_RESTAURANTS(restaurantId, formData);
+        fetchRestaurants();
+    }
+
+    const deleteRestaurantHandler = async (restaurantId) => {
+        if (!confirm("آیا مطمئن هستید؟")) return;
+
+        await DELETE_RESTAURANT(restaurantId);
+        fetchRestaurants();
+    };
+
+
     return (
-        <div className="overflow-x-auto bg-background-1 rounded-xl shadow border border-background-3">
+        <div className="overflow-x-auto w-full bg-background-1 rounded-xl shadow border border-background-3">
             <table className="w-full text-sm text-right">
+
                 <thead className="bg-background-3 text-text-6">
                 <tr>
                     <th className="p-4">ردیف</th>
                     <th className="p-4">نام</th>
                     <th className="p-4">لوگو</th>
                     <th className="p-4">درباره</th>
-                    <th className="p-4">آدرس</th>
                     <th className="p-4">شماره تماس</th>
                     <th className="p-4">وضعیت</th>
                     <th className="p-4 text-center">عملیات</th>
@@ -35,86 +53,65 @@ export default function RestaurantsList({
                 {restaurants.map((restaurant, index) => (
                     <tr
                         key={restaurant.id}
-                        className="border-t border-background-3 bg-background-1 transition"
+                        className="border-t border-background-3 bg-background-1"
                     >
-                        {/*counter*/}
-                        <td className="p-4">
-                            {index + 1}
-                        </td>
-                        {/* Title */}
-                        <td className="p-4 font-medium text-text-6 text-sm min-w-24 md:min-w-30">
-                            {restaurant.title}
+                        <td className="p-4">{index + 1}</td>
+
+                        <td className="p-4 font-medium text-text-6">
+                            <Link href={`/admin/sellers/${restaurant.id}`}>
+                                {restaurant.name}
+                            </Link>
                         </td>
 
-                        {/* Image */}
-                        <td className="p-4 min-w-24 md:min-w-30">
-                            {restaurant.image ? (
+                        <td className="p-4">
+                            {restaurant.logo ? (
                                 <img
-                                    src={getUrl(restaurant.image)}
-                                    alt={restaurant.title}
-                                    className="w-12 h-12 object-cover rounded-md border border-background-3"
+                                    src={getUrl(restaurant.logo)}
+                                    className="w-12 h-12 object-cover rounded-md"
                                 />
                             ) : (
-                                <span className="text-text-4">-</span>
+                                "-"
                             )}
                         </td>
 
-                        {/* About */}
-                        <td className="p-4 text-text-6 min-w-50">
-                            {truncate(restaurant.about)}
-                        </td>
+                        <td className="p-4">{truncate(restaurant.about)}</td>
 
-                        {/* Address */}
-                        <td className="p-4 text-text-6 min-w-50">
-                            {restaurant.address || (
-                                <span className="text-text-4">-</span>
-                            )}
-                        </td>
 
-                        {/* Phone number */}
-                        <td className="p-4 text-text-6">
-                            {restaurant.phoneNumber || (
-                                <span className="text-text-4">-</span>
-                            )}
-                        </td>
+                        <td className="p-4">{restaurant.phoneNumber || "-"}</td>
 
-                        {/* Status */}
                         <td className="p-4">
                 <span
-                    className={`px-3 py-2 rounded-full text-xs font-medium ${
-                        restaurant.status === "active"
+                    className={`px-3 py-2 rounded-full text-xs ${
+                        restaurant.status === "ENABLED"
                             ? "bg-green-100 text-green-600"
-                            : "bg-red-100 text-red-600"
+                            : restaurant.status === "DISABLED" ? "bg-yellow-100 text-yellow-600"
+                                : "bg-red-100 text-red-600"
                     }`}
                 >
-                  {restaurant.status === "active"
-                      ? "فعال"
-                      : "غیرفعال"}
+                  {restaurant.status === "ENABLED" ? "فعال" : restaurant.status === "DISABLED" ? "غیرفعال" : "حذف شده"}
                 </span>
                         </td>
 
-                        {/* Actions */}
                         <td className="p-4">
-                            <div className="flex items-center justify-center gap-2">
-
+                            <div className="w-full h-full flex gap-4 items-center justify-center">
                                 <button
-                                    onClick={() => editRestaurantHandler(restaurant)}
-                                    className="px-3 py-2 text-xs rounded-md bg-background-3 text-text-6 hover:bg-background-4 transition cursor-pointer"
+                                    onClick={restaurant.status === "DELETED" ? () => reActiveRestaurant(restaurant.id) : () => editRestaurantHandler(restaurant)}
+                                    className="px-3 py-2 text-xs rounded-md bg-background-3 text-text-6"
                                 >
-                                    ویرایش
+                                    {restaurant.status === "DELETED" ? "فعالسازی مجدد" : "ویرایش"}
                                 </button>
-
                                 <button
-                                    className="px-3 py-2 text-xs rounded-md bg-primary-default/10 text-primary-default hover:bg-primary-default/20 transition cursor-pointer"
+                                    className="px-3 py-2 text-xs rounded-md bg-primary-default/20 text-primary-default"
+                                    onClick={() => deleteRestaurantHandler(restaurant.id)}
                                 >
                                     حذف
                                 </button>
-
                             </div>
                         </td>
                     </tr>
                 ))}
                 </tbody>
+
             </table>
         </div>
     );

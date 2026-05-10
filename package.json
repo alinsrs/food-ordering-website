@@ -11,11 +11,12 @@
     "@mdi/js": "^7.4.47",
     "@mdi/react": "^1.6.1",
     "@prisma/adapter-pg": "^7.4.1",
-    "@prisma/client": "^7.4.0",
+    "@prisma/client": "^7.7.0",
     "@reduxjs/toolkit": "^2.11.2",
     "@sindresorhus/slugify": "^3.0.0",
     "axios": "^1.13.5",
     "bcryptjs": "^3.0.3",
+    "express": "^5.2.1",
     "fs": "^0.0.1-security",
     "jsonwebtoken": "^9.0.3",
     "nanoid": "^5.1.6",
@@ -31,7 +32,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
-    "prisma": "^7.4.0",
+    "prisma": "^7.7.0",
     "tailwindcss": "^4"
   }
 }

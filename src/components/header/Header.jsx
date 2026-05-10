@@ -1,14 +1,22 @@
+"use client";
+
 import {useEffect, useState} from "react";
 import Link from "next/link";
+
+
 import Icon from "@mdi/react";
 import {mdiMagnify, mdiCartOutline, mdiAccountOutline, mdiMenu, mdiClose} from '@mdi/js';
+
+
 import SearchField from "@/components/inputs/SearchField";
+import Navigation from "@/components/header/navigation";
 
 
 export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
 
     const [isOpen, setIsOpen] = useState(false);
     const [searchPhrase, setSearchPhrase] = useState("");
+
 
     useEffect(() => {
         document.body.style.overflow = isOpen ? "hidden" : "auto";
@@ -39,22 +47,7 @@ export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
                     </div>
 
                     {/*menu - list*/}
-                    <nav id="menuContainer" className="hidden md:flex">
-                        <ul className="flex items-center gap-6">
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <a className="cursor-pointer">صفحه اصلی</a></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <a className="cursor-pointer">شعبه</a></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <a className="cursor-pointer">منو</a></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <a className="cursor-pointer">ثبت نام</a></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <Link href="/aboutUs" className="cursor-pointer">درباره ما</Link></li>
-                            <li className="text-text-6 font-medium hover:text-primary-hover hover:font-bold text-sm">
-                                <a className="cursor-pointer">تماس با ما</a></li>
-                        </ul>
-                    </nav>
+                    <Navigation></Navigation>
 
                     {/*icons : login, search, cart*/}
                     <div id="actionsContainer" className="flex items-center justify-end gap-4">
@@ -66,19 +59,24 @@ export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
                             <Icon path={mdiCartOutline} size={0.9} className="text-primary-default cursor-pointer"/>
                         </div>
                         <div className="flex p-1.5 min-w-4 aspect-square bg-primary-default/20 rounded-md">
-                            <button onClick={() => {
-                                if (isAuthenticated) {
-                                    alert('user is login')
-                                } else {
+                            {isAuthenticated && <Link href="/user">
+                                <Icon
+                                    path={mdiAccountOutline}
+                                    size={0.9}
+                                    className="text-primary-default cursor-pointer"
+                                />
+                            </Link>}
+
+                            {!isAuthenticated && (<button onClick={() => {
                                     onAccountClick(true);
-                                }
                             }}>
                                 <Icon
                                     path={mdiAccountOutline}
                                     size={0.9}
                                     className="text-primary-default cursor-pointer"
                                 />
-                            </button>
+                            </button>)}
+
                         </div>
                     </div>
                 </div>
@@ -92,7 +90,7 @@ export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
                 )}
 
                 <div
-                    className={`md:hidden fixed top-0 right-0 h-full w-72 bg-white z-50 shadow-lg transform transition-transform duration-300
+                    className={`md:hidden fixed top-0 right-0 h-full w-72 bg-background-1 z-50 shadow-lg transform transition-transform duration-300
                                ${isOpen ? "translate-x-0" : "translate-x-full"}`}
                 >
                     {/* Close Button */}
@@ -103,18 +101,17 @@ export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
                                      onClear={() => setSearchPhrase("")}
                         ></SearchField>
                         <button onClick={() => setIsOpen(false)}>
-                            <Icon path={mdiClose} size={1} className="text-black"/>
+                            <Icon path={mdiClose} size={1} className="text-text-6"/>
                         </button>
                     </div>
 
                     {/* Menu Items */}
-                    <nav className="flex flex-col gap-6 p-6 text-sm font-medium text-text-2">
-                        <a>صفحه اصلی</a>
-                        <a>شعبه</a>
-                        <a>منو</a>
-                        <a>ثبت نام</a>
-                        <a>درباره ما</a>
-                        <a>تماس با ما</a>
+                    <nav className="flex flex-col gap-6 p-6 text-sm font-medium text-text-6">
+                        <Link href="/">صفحه اصلی</Link>
+                        <Link href="/restaurants">رستوران‌ها</Link>
+                        <Link href="/loginRegister">ثبت نام</Link>
+                        <Link href="/aboutUs">درباره ما</Link>
+                        <Link href="/contactUs">تماس با ما</Link>
                     </nav>
                 </div>
             </div>

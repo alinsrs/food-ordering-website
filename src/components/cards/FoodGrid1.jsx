@@ -7,7 +7,7 @@ export default function FoodGrid1() {
 
     return (
         <div
-            className="min-w-50 w-full aspect-video bg-background-1 border border-background-3 shadow rounded-xl overflow-x-clip">
+            className="min-w-40 w-full max-w-80 aspect-video bg-background-1 border border-background-3 shadow rounded-xl overflow-x-clip">
             <img src="/foodPicture.png" className="w-full rounded-t-xl"/>
             <div className="w-full flex flex-col gap-6 bg-background-1 rounded-xl p-3">
                 <h3 className="text-xl text-text-6 font-bold mx-auto">

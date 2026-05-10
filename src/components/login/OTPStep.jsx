@@ -5,7 +5,7 @@ import ErrorToast from "./ErrorToast";
 import Icon from "@mdi/react";
 import {mdiArrowRight, mdiClose} from "@mdi/js";
 import OTPInput from "@/components/inputs/OTPInput";
-import {SEND_OTP, VERIFY_OTP} from "@/lib/endPoints/endPoints";
+import {SEND_OTP, VERIFY_OTP, VERIFY_PASSWORD} from "@/lib/endPoints/endPoints";
 
 export default function OTPStep({
                                     phone,
@@ -34,6 +34,13 @@ export default function OTPStep({
 
     const handleVerifyOtp = () => {
         VERIFY_OTP({phoneNumber: phone, otp}).then(result => {
+            localStorage.setItem("token", result.token);
+            onVerify(true, result.isNew);
+        })
+    }
+
+    const handleVerifyPassword = () => {
+        VERIFY_PASSWORD({phoneNumber: phone, password}).then(result => {
             localStorage.setItem("token", result.token);
             onVerify(true, result.isNew);
         })
@@ -176,6 +183,7 @@ export default function OTPStep({
                 </button>
                 <button
                     disabled={password.length < 8}
+                    onClick={handleVerifyPassword}
                     className="bg-primary-default py-3 rounded-md disabled:opacity-50 text-text-6 cursor-pointer"
                 >
                     تایید

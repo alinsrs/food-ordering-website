@@ -1,4 +1,5 @@
 import axios from 'axios';
+import {toast} from "react-toastify";
 
 
 
@@ -46,7 +47,7 @@ export async function postData(user , service , endpoint, data, progressCallback
     try {
         const response = await axios.post(`${API_BASE_URL(service)}${user ? user + '/' : ''}${endpoint}`, data, {
                 headers: headers("POST", endpoint),
-            withCredentials: false
+                withCredentials: false
                 , onUploadProgress: (progressEvent) => {
                     const percent = Math.round((progressEvent.loaded * 100) / progressEvent.total)
                     if (progressCallback) progressCallback(percent)

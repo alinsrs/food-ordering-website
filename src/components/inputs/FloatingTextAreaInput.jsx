@@ -20,7 +20,10 @@ export default function FloatingTextAreaInput({
                                                   error,
                                                   placeholder,
                                                   disabled = false,
-                                                  rows = 4
+                                                  rows = 4,
+                                                  minChars,
+                                                  maxChars,
+
                                               }) {
 
 
@@ -43,7 +46,7 @@ export default function FloatingTextAreaInput({
     return (
         <>
             <div
-                className={`w-full min-h-32 inline-flex flex-col relative font-bold z-10 ${(isRequired && touched && !hasValue) ? errorClass : successClass}`}>
+                className={`w-full inline-flex flex-col relative font-bold z-10 ${(isRequired && touched && !hasValue) ? errorClass : successClass}`}>
                 <label className={`origin-bottom-right max-w-[calc(100%-24px)] pointer-events-none z-20 text-sm
                                    whitespace-nowrap absolute transition-all ease-in-out overflow-hidden
                                    ${(isFocused || hasValue) ? "scale-100 -translate-x-7.5 -translate-y-3.5" : "-translate-x-4 translate-y-3.5 scale-125"}  
@@ -55,6 +58,8 @@ export default function FloatingTextAreaInput({
                         rows={rows}
                         name={name}
                         value={value || ""}
+                        minLength={minChars}
+                        maxLength={maxChars}
                         placeholder={placeholder}
                         disabled={disabled}
                         aria-label={label}
@@ -75,12 +80,12 @@ export default function FloatingTextAreaInput({
                         </legend>
                     </fieldset>
                 </div>
-                <div>
-                    {error && touched && !hasValue && isRequired && (<p className="px-4 py-1 text-xs">
+                {error && touched && !hasValue && isRequired && (<div>
+                    <p className="px-4 py-1 text-xs">
                         {error}
-                    </p>)
-                    }
-                </div>
+                    </p>
+                </div>)
+                }
             </div>
         </>
     )

@@ -27,6 +27,9 @@ function handleError(error) {
             position: "top-right"
         });
     }
+    else if (error.response.status === 401) {
+        localStorage.removeItem('token');
+    }
     // TODO error handling
     throw error;
 }

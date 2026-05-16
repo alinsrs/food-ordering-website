@@ -9,14 +9,38 @@ import {mdiSendVariantOutline, mdiInstagram, mdiWhatsapp} from '@mdi/js';
 
 import FloatingTextInput from "@/components/inputs/FloatingTextInput";
 import FloatingTextAreaInput from "@/components/inputs/FloatingTextAreaInput";
+import {SEND_CONTACTUS} from "@/lib/endPoints/endPoints";
+import {toast} from "react-toastify";
 
 
 export default function Footer() {
 
     const [name, setName] = useState("");
-    const [phone, setPhone] = useState("");
+    const [phoneNumber, setPhoneNumber] = useState("");
     const [email, setEmail] = useState("");
-    const [messageText, setMessageText] = useState("");
+    const [message, setMessage] = useState("");
+
+    const resetForm = () => {
+        setName("");
+        setPhoneNumber(null);
+        setEmail(null);
+        setMessage("");
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+
+        const data = {
+            name,
+            email : email || null,
+            phoneNumber : phoneNumber || null,
+            message,
+        }
+
+        SEND_CONTACTUS(data).then((result) => {
+            resetForm();
+        })
+    }
 
 
     return (
@@ -75,7 +99,7 @@ export default function Footer() {
                     </div>
                     <div className="hidden md:flex flex-col col-span-2 gap-6">
                         <strong className="text-text-6 font-bold text-xl">پیام به پشتیبانی</strong>
-                        <form className="grid grid-cols-2 gap-5">
+                        <form className="grid grid-cols-2 gap-5" onSubmit={handleSubmit}>
                             <div className="flex flex-col gap-4 justify-between">
 
                                 <FloatingTextInput
@@ -88,11 +112,11 @@ export default function Footer() {
                                 ></FloatingTextInput>
 
                                 <FloatingTextInput
-                                    isRequired={true}
+                                    isRequired={false}
                                     isBgOrange={true}
                                     label="شماره تماس"
-                                    value={phone}
-                                    onChange={(e) => setPhone(e.target.value)}
+                                    value={phoneNumber}
+                                    onChange={(e) => setPhoneNumber(e.target.value)}
                                     error="وارد کردن شماره تماس الزامیست"
                                 ></FloatingTextInput>
 
@@ -109,12 +133,12 @@ export default function Footer() {
                                     isRequired={true}
                                     isBgOrange={true}
                                     label="متن پیام شما"
-                                    value={messageText}
-                                    onChange={(e) => setMessageText(e.target.value)}
+                                    value={message}
+                                    onChange={(e) => setMessage(e.target.value)}
                                     error="وارد کردن متن پیام الزامیست."
                                 ></FloatingTextAreaInput>
 
-                                <button className="float-end border-2 h-14 p-2.5 rounded-md">
+                                <button className="float-end border-2 h-14 p-2.5 rounded-md" type={"submit"}>
                                     ارسال پیام
                                 </button>
                             </div>

@@ -77,15 +77,23 @@ export class BaseRepository{
 
     async findPaginated(options) {
         const hasPagination = typeof options.page === "number";
-
         const page = hasPagination ? options.page : 1;
         const limit = hasPagination ? options.limit || 20 : undefined;
         const skip = hasPagination ? (page - 1) * limit : undefined;
 
+        let orderBy = options.orderBy;
+
+        if (options.sort) {
+            const direction = options.direction === 'desc' ? 'desc' : 'asc';
+            orderBy = {
+                [options.sort]: direction,
+            };
+        }
+
         const [data, total] = await Promise.all([
             this.model.findMany({
                 where: options.where,
-                orderBy: options.orderBy,
+                orderBy: orderBy,
                 ...(hasPagination && { skip, take: limit }),
                 include: options.include,
             }),

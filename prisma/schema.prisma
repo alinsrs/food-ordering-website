@@ -15,7 +15,12 @@ model User {
   phoneNumber  String  @unique
   role  Role  @default(USER)
   profileImage  String?
+  status    MainStatus     @default(ENABLED)
   password  String?
+  restaurant  Restaurant?  @relation("RestaurantToUser")
+  menus  Menu[]  @relation("MenuToUser")
+  foods  Food[]  @relation("FoodToUser")
+  addresses  Address[]  @relation("AddressToUser")
   createdAt DateTime       @default(now())
 }
 
@@ -24,15 +29,103 @@ model Category {
   image     String?
   title     String
   about     String?
-  status    CategoryStatus @default(ENABLED)
+  status    MainStatus @default(ENABLED)
   parentId  String?
   parent    Category?      @relation("CategoryToChildren", fields: [parentId], references: [id])
   children  Category[]     @relation("CategoryToChildren")
+  foods  Food[]     @relation("FoodToCategory")
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
 }
 
-enum CategoryStatus {
+model Restaurant {
+  id        String         @id @default(cuid())
+  slug     String       @unique
+  logo     String?
+  name     String
+  about     String?
+  status    MainStatus @default(ENABLED)
+  userId  String    @unique
+  user    User      @relation("RestaurantToUser", fields: [userId], references: [id])
+  phoneNumber  String?
+  addresses   Address[]      @relation("AddressToRestaurant")
+  menus   Menu[]      @relation("MenuToRestaurant")
+  images   Image[]      @relation("ImageToRestaurant")
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model Address {
+  id        String         @id @default(cuid())
+  title     String?
+  lot     String?
+  lat     String?
+  city     String?
+  address     String?
+  number     String?
+  postalCode     String?
+  description     String?
+  userId  String?
+  user    User?      @relation("AddressToUser", fields: [userId], references: [id])
+  restaurantId  String?
+  restaurant    Restaurant?      @relation("AddressToRestaurant", fields: [restaurantId], references: [id])
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model Image {
+  id        String         @id @default(cuid())
+  path     String?
+  restaurantId  String?
+  restaurant    Restaurant?      @relation("ImageToRestaurant", fields: [restaurantId], references: [id])
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model Menu {
+  id        String         @id @default(cuid())
+  name      String
+  image     String?
+  status    MainStatus     @default(ENABLED)
+  restaurantId  String
+  restaurant    Restaurant      @relation("MenuToRestaurant", fields: [restaurantId], references: [id])
+  userId  String  @default("temp-user-id")
+  user    User      @relation("MenuToUser", fields: [userId], references: [id])
+  foods   Food[]    @relation("FoodToMenu")
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model Food {
+  id        String         @id @default(cuid())
+  menuId  String
+  menu    Menu      @relation("FoodToMenu", fields: [menuId], references: [id])
+  userId  String  @default("temp-user-id")
+  user    User      @relation("FoodToUser", fields: [userId], references: [id])
+  categoryId  String
+  category    Category      @relation("FoodToCategory", fields: [categoryId], references: [id])
+  name   String
+  image  String?
+  discountPercent  Int?
+  ingredients  String
+  price   Int
+  maxOrder  Int
+  stock     Int
+    status    MainStatus     @default(ENABLED)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model ContactUs {
+  id        String         @id @default(cuid())
+  name   String
+  email  String?
+  phoneNumber   String?
+  message  String
+  createdAt DateTime       @default(now())
+}
+
+enum MainStatus {
   ENABLED
   DISABLED
   DELETED

@@ -3,11 +3,11 @@ import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
 import {redis} from "@/lib/redis";
 import {MediaService} from "@/services/mediaService";
+import {buildCategoryChildrenInclude} from "@/lib/helper/categoryHelper";
 
 export class UserService {
     userRepository
     mediaService
-
 
     constructor(prismaClient) {
         this.userRepository = new UserRepository(prismaClient);
@@ -16,6 +16,23 @@ export class UserService {
 
     async getUserByPhoneNumber(phoneNumber){
         return await this.userRepository.findByPhoneNumber(phoneNumber);
+    }
+
+    async getUsers(page,limit,search,status,role,sort,direction) {
+        return await this.userRepository.findPaginated({
+            ...(page && {page}),
+            ...(limit && {limit}),
+            where: {
+                ...(role && {role}),
+                ...(status && {status}),
+                ...(sort && {sort}),
+                ...(direction && {direction}),
+                ...((search && search.trim() !== "") && {firstName: {contains: search.trim(), mode: 'insensitive'},lastName: {contains: search.trim(), mode: 'insensitive'}}),
+            },
+            include: {
+                password: false
+            }
+        })
     }
 
     async createUser(data){
@@ -51,7 +68,7 @@ export class UserService {
             isNew: false
         }
         res.token = jwt.sign({
-            exp: Math.floor(Date.now() / 1000) + (60 * 60),
+            exp: Math.floor(Date.now() / 1000) + (60 * 60 * 48),
             id: foundUser.id,
             role: foundUser.role,
         }, process.env.SECRET_KEY);
@@ -65,9 +82,15 @@ export class UserService {
 
     async sendOtpToUser(data) {
         let foundUser = await this.getUserByPhoneNumber(data.phoneNumber)
+        if(foundUser?.status === 'DELETED' || foundUser?.status === 'DISABLED'){
+            throw {
+                error: ['کاربر غیرفعال میباشد با پشتیبانی تماس بگیرید.'],
+                status: 403
+            }
+        }
         if(await redis.get(`otp:${data.phoneNumber}`)){
             throw {
-                error: ['ypu should wait until can receive new otp.'],
+                error: ['کد قبلا برای شما ارسال شده بعدا تلاش کنید.'],
                 status: 425
             }
         }
@@ -151,7 +174,7 @@ export class UserService {
     }
 
     async getUserDetail(id){
-        let userData = await this.userRepository.findById(id)
+        let userData = await this.userRepository.getById(id)
         if(!userData)
             throw {
                 error: 'User not found',
@@ -159,5 +182,34 @@ export class UserService {
             }
         else delete userData.password
         return userData
+    }
+
+    async updateUser(id,data){
+        let userData = {...data}
+        if(userData.image){
+            const arrayBuffer = await userData.image.arrayBuffer();
+            const buffer = Buffer.from(arrayBuffer);
+
+            userData.image = await this.mediaService.saveFile(buffer, userData.image.name ,'profiles');
+        }
+        return this.userRepository.update(id,userData)
+    }
+
+    async deleteUser(id){
+        const foundedUser = await this.getUserDetail(id)
+        if(foundedUser.status === 'DELETED')
+            throw {
+                error: 'User already deleted.',
+                status: 500
+            }
+        return this.userRepository.update(id, {status: 'DELETED'})
+    }
+
+    async disableUser(id){
+        return this.userRepository.update(id, {status: 'DISABLED'})
+    }
+
+    async enableUser(id){
+        return this.userRepository.update(id, {status: 'ENABLED'})
     }
 }

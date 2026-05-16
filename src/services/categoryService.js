@@ -23,10 +23,12 @@ export class CategoryService {
         return this.categoryRepository.create(categoryData)
     }
 
-    async getCategories(page,limit,search,status){
+    async getCategories(page,limit,search,status,sort,direction){
         return await this.categoryRepository.findPaginated({
             ...(page && {page}),
             ...(limit && {limit}),
+            ...(sort && {sort}),
+            ...(direction && {direction}),
             where: {
                 ...(status && {status}),
                 ...((search && search.trim() !== "") && {title: {contains: search.trim(), mode: 'insensitive'}}),

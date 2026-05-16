@@ -38,8 +38,10 @@ export const GET = withAuth(async (request, _context) => {
     const limit = Number(searchParams.get("limit")) || null;
     const search = searchParams.get("search");
     const status = searchParams.get("status");
+    const sort = Number(searchParams.get("sort")) || null;
+    const direction = Number(searchParams.get("direction")) || null;
 
-    let createCategoryResponse = await categoryService.getCategories(page,limit,search,status)
+    let createCategoryResponse = await categoryService.getCategories(page,limit,search,status,sort,direction)
     return NextResponse.json(
             createCategoryResponse,
             {status: 200}

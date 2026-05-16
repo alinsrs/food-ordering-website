@@ -6,14 +6,10 @@ export class UserRepository extends BaseRepository {
     }
 
     get defaultIncludes() {
-        return {};
-    }
-
-    async findById(id) {
-        return await this.prisma.user.findUnique({
-            where: {id},
-            include: this.defaultIncludes,
-        });
+        return {
+            restaurant: true,
+            addresses: true
+        };
     }
 
     async findByPhoneNumber(phoneNumber) {
@@ -22,4 +18,12 @@ export class UserRepository extends BaseRepository {
             include: this.defaultIncludes,
         });
     }
+
+    async getById(userId) {
+        return await this.prisma.user.findUnique({
+            where: {id: userId},
+            include: this.defaultIncludes,
+        });
+    }
+
 }

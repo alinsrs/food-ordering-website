@@ -67,7 +67,7 @@ export default function ContactUsList() {
                         </td>
 
                         {/*Message*/}
-                        <td className="p-4">
+                        <td className="p-4 max-w-60 overflow-x-scroll">
                             <p>
                                 {request.message?.length > 100
                                     ? request.message.slice(0, 100) + "..."

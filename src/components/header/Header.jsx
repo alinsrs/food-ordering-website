@@ -10,13 +10,45 @@ import {mdiMagnify, mdiCartOutline, mdiAccountOutline, mdiMenu, mdiClose} from '
 
 import SearchField from "@/components/inputs/SearchField";
 import Navigation from "@/components/header/navigation";
+import {GET_CURRENT_USER} from "@/lib/endPoints/endPoints";
+import {useRouter} from "next/navigation";
+import {useDispatch, useSelector} from "react-redux";
+import {setIsAuthenticated} from "@/store/slices/authSlice";
+import {toast} from "react-toastify";
 
 
-export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
+export default function Header({setAuthOpen}) {
 
     const [isOpen, setIsOpen] = useState(false);
     const [searchPhrase, setSearchPhrase] = useState("");
+    const router = useRouter();
 
+    const dispatch = useDispatch();
+    const isAuthenticated = useSelector((state) => state.auth.isAuthenticated);
+
+    const accountButtonHandler = async () => {
+        if (isAuthenticated) {
+            try {
+                const user = await GET_CURRENT_USER();
+                // Check if user object exists and has a role
+                if (user && user.role) {
+                    if (user.role === "ADMIN") router.push("/admin");
+                    else if (user.role === "SELLER") router.push("/seller");
+                    else router.push("/user");
+                } else {
+                    // Token might be expired/invalid on the server
+                    localStorage.removeItem("token");
+                    dispatch(setIsAuthenticated(false));
+                    setAuthOpen(true);
+                }
+            } catch (error) {
+                toast.error("Auth check failed", error);
+                setAuthOpen(true);
+            }
+        } else {
+            setAuthOpen(true);
+        }
+    }
 
     useEffect(() => {
         document.body.style.overflow = isOpen ? "hidden" : "auto";
@@ -59,23 +91,14 @@ export default function Header({onAccountClick, isAuthenticated, setAuthOpen}) {
                             <Icon path={mdiCartOutline} size={0.9} className="text-primary-default cursor-pointer"/>
                         </div>
                         <div className="flex p-1.5 min-w-4 aspect-square bg-primary-default/20 rounded-md">
-                            {isAuthenticated && <Link href="/user">
-                                <Icon
-                                    path={mdiAccountOutline}
-                                    size={0.9}
-                                    className="text-primary-default cursor-pointer"
-                                />
-                            </Link>}
 
-                            {!isAuthenticated && (<button onClick={() => {
-                                    onAccountClick(true);
-                            }}>
+                            <button onClick={accountButtonHandler}>
                                 <Icon
                                     path={mdiAccountOutline}
                                     size={0.9}
                                     className="text-primary-default cursor-pointer"
                                 />
-                            </button>)}
+                            </button>
 
                         </div>
                     </div>

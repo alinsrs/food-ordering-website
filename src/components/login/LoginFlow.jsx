@@ -4,13 +4,20 @@ import {useState, useRef} from "react";
 import PhoneStep from "./PhoneStep";
 import OTPStep from "./OTPStep";
 import RegisterInformation from "@/components/login/RegisterInformation";
+import {useRouter} from "next/navigation";
+import {useDispatch} from "react-redux";
+import {setIsAuthenticated} from "@/store/slices/authSlice";
 
-export default function LoginFlow({setIsAuthenticated, setAuthOpen}) {
+export default function LoginFlow({setAuthOpen}) {
     const [step, setStep] = useState(1);
     const [phone, setPhone] = useState("");
     const hasPassword = useRef(false);
     const [otpError, setOtpError] = useState(false);
     const [isNew, setIsNew] = useState(true);
+
+    const router = useRouter()
+
+    const dispatch = useDispatch();
 
 
 
@@ -34,13 +41,17 @@ export default function LoginFlow({setIsAuthenticated, setAuthOpen}) {
 
 
     // verify user with password/otp
-    const onVerify =(authenticated, isNewUser) => {
-        setIsAuthenticated(authenticated);
+    const onVerify =(authenticated, userDetails) => {
+        dispatch(setIsAuthenticated(true));
 
-        if (isNewUser) {
+        if (userDetails.isNew) {
             setStep(3);
         } else {
             setAuthOpen(false);
+            resetFlow();
+            if (userDetails.role === "ADMIN")  router.push("/admin")
+            else if (userDetails.role === "SELLER")  router.push("/seller");
+            else router.push("/")
         }
     }
 
@@ -67,6 +78,7 @@ return (
         {step === 3 && isNew && (
             <RegisterInformation
                 phone={phone}
+                reset={resetFlow}
                 setAuthOpen={setAuthOpen}
             />
         )}

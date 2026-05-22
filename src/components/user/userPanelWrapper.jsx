@@ -4,7 +4,6 @@ import {useEffect, useState} from "react";
 
 import AsideNav from "@/components/user/aside-nav";
 import {GET_CURRENT_USER} from "@/lib/endPoints/endPoints";
-import {current} from "@reduxjs/toolkit";
 
 export default function UserPanelWrapper({addressesComponent, ordersComponent, profileComponent, dashboardComponent}) {
 

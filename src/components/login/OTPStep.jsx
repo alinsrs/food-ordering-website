@@ -35,14 +35,14 @@ export default function OTPStep({
     const handleVerifyOtp = () => {
         VERIFY_OTP({phoneNumber: phone, otp}).then(result => {
             localStorage.setItem("token", result.token);
-            onVerify(true, result.isNew);
+            onVerify(true, result);
         })
     }
 
     const handleVerifyPassword = () => {
         VERIFY_PASSWORD({phoneNumber: phone, password}).then(result => {
             localStorage.setItem("token", result.token);
-            onVerify(true, result.isNew);
+            onVerify(true, result);
         })
     }
 

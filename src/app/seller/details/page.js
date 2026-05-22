@@ -99,7 +99,7 @@ export default function SellerProfilePage() {
 
                     <form className="w-8/10 flex flex-col gap-6" ref={formRef} onSubmit={submitHandler}>
 
-                        <ImageInput name="logo" preview={form.logo} onChange={handleChange}/>
+                        <ImageInput name="logo" preview={form.preview} onChange={handleChange}/>
 
                         <FloatingTextInput
                             name="name"

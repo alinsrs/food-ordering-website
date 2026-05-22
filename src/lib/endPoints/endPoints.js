@@ -187,3 +187,23 @@ export async function USER_GET_ADDRESSES(query) {
 export async function USER_EDIT_ADDRESS(addressId, body) {
     return await putData("", "", `user/addresses/${addressId}`, body);
 }
+
+export async function SELLER_CREATE_NEW_ADDRESS(body) {
+    return await postData("", "", `seller/addresses`, body);
+}
+
+export async function SELLER_EDIT_ADDRESS(addressId, body) {
+    return await putData("", "", `seller/addresses/${addressId}`, body);
+}
+
+export async function USER_DETAILS_EDIT(body) {
+    return await putData("", "", `user/profile`, body);
+}
+
+export async function USER_CHANGE_PASSWORD_SEND_OTP(body)  {
+    return await postData("", "", `user/profile/changePassword/sendOtp`, body);
+}
+
+export async function USER_CHANGE_PASSWORD(body)  {
+    return await putData("", "", `user/profile/changePassword`, body);
+}

@@ -3,17 +3,19 @@ import Providers from "@/app/providers";
 
 
 import UserPanelWrapper from "@/components/user/userPanelWrapper";
+import UserCheck from "@/components/user/userCheck";
 
 export const metadata = {
     title: "Food ordering User",
     description: "User panel of food ordering website",
 };
 
-export default function AdminLayout({children, addresses, orders, profile, dashboard}) {
+export default function UserLayout({children, addresses, orders, profile, dashboard}) {
 
     return (
 
-        <Providers>
+        <>
+            <UserCheck/>
             <div>
                 {children}
                 <UserPanelWrapper
@@ -24,7 +26,6 @@ export default function AdminLayout({children, addresses, orders, profile, dashb
                 />
 
             </div>
-        </Providers>
-
+        </>
     );
 }

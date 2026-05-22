@@ -11,8 +11,12 @@ import {getUrl} from "@/lib/helper";
 
 import FloatingTextInput from "@/components/inputs/FloatingTextInput";
 import {FINISH_REGISTRATION} from "@/lib/endPoints/endPoints";
+import {toast} from "react-toastify";
+import {useRouter} from "next/navigation";
+import {useDispatch} from "react-redux";
+import {setIsAuthenticated} from "@/store/slices/authSlice";
 
-export default function RegisterInformation({setAuthOpen}) {
+export default function RegisterInformation({setAuthOpen, reset}) {
 
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -21,6 +25,9 @@ export default function RegisterInformation({setAuthOpen}) {
     const formRef = useRef(null);
     const [profileImage, setProfileImage] = useState("");
     const profileImageRef = useRef(null);
+
+    const router = useRouter();
+    const dispatch = useDispatch();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -35,9 +42,12 @@ export default function RegisterInformation({setAuthOpen}) {
         try {
             await FINISH_REGISTRATION(formData);
             setAuthOpen(false);
-            alert('registration successfully');
+            dispatch(setIsAuthenticated(true))
+            reset()
+            toast.success('اطلاعات شما با موفقیت تکمیل شد.')
+            router.push("/user");
         } catch (error) {
-            console.error(error);
+            toast.error(error.message)
         }
     };
 
@@ -100,29 +110,29 @@ export default function RegisterInformation({setAuthOpen}) {
                     تصویر ضربه بزنید.
                 </div>
                 <FloatingTextInput value={firstName}
-                           name="firstName"
-                           onChange={(e) => setFirstName(e.target.value)}
-                           label="نام"
-                           isRequired={true}
+                                   name="firstName"
+                                   onChange={(e) => setFirstName(e.target.value)}
+                                   label="نام"
+                                   isRequired={true}
                 ></FloatingTextInput>
                 <FloatingTextInput value={lastName}
-                           name="lastName"
-                           onChange={(e) => setLastName(e.target.value)}
-                           label="نام خانوادگی"
-                           isRequired={true}
+                                   name="lastName"
+                                   onChange={(e) => setLastName(e.target.value)}
+                                   label="نام خانوادگی"
+                                   isRequired={true}
                 ></FloatingTextInput>
                 <FloatingTextInput value={email}
-                           name="email"
-                           onChange={(e) => setEmail(e.target.value)}
-                           label="ایمیل"
-                           isRequired={false}
+                                   name="email"
+                                   onChange={(e) => setEmail(e.target.value)}
+                                   label="ایمیل"
+                                   isRequired={false}
                 ></FloatingTextInput>
                 <FloatingTextInput value={password}
-                           name="password"
-                           onChange={(e) => setPassword(e.target.value)}
-                           label="رمز عبور"
-                           isRequired={true}
-                           type={"password"}
+                                   name="password"
+                                   onChange={(e) => setPassword(e.target.value)}
+                                   label="رمز عبور"
+                                   isRequired={true}
+                                   type={"password"}
                 ></FloatingTextInput>
 
                 <button type="submit"

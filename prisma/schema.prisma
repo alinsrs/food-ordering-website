@@ -26,6 +26,7 @@ model User {
 
 model Category {
   id        String         @id @default(cuid())
+  slug     String       @unique
   image     String?
   title     String
   about     String?
@@ -48,7 +49,7 @@ model Restaurant {
   userId  String    @unique
   user    User      @relation("RestaurantToUser", fields: [userId], references: [id])
   phoneNumber  String?
-  addresses   Address[]      @relation("AddressToRestaurant")
+  address   Address?      @relation("AddressToRestaurant")
   menus   Menu[]      @relation("MenuToRestaurant")
   images   Image[]      @relation("ImageToRestaurant")
   createdAt DateTime       @default(now())
@@ -60,14 +61,16 @@ model Address {
   title     String?
   lot     String?
   lat     String?
+  province  String?
   city     String?
   address     String?
   number     String?
+  phoneNumber  String?
   postalCode     String?
   description     String?
-  userId  String?
-  user    User?      @relation("AddressToUser", fields: [userId], references: [id])
-  restaurantId  String?
+  userId  String
+  user    User     @relation("AddressToUser", fields: [userId], references: [id])
+  restaurantId  String?   @unique
   restaurant    Restaurant?      @relation("AddressToRestaurant", fields: [restaurantId], references: [id])
   createdAt DateTime       @default(now())
   updatedAt DateTime       @updatedAt
@@ -85,6 +88,7 @@ model Image {
 model Menu {
   id        String         @id @default(cuid())
   name      String
+  slug     String       @unique
   image     String?
   status    MainStatus     @default(ENABLED)
   restaurantId  String
@@ -105,6 +109,7 @@ model Food {
   categoryId  String
   category    Category      @relation("FoodToCategory", fields: [categoryId], references: [id])
   name   String
+  slug     String       @unique
   image  String?
   discountPercent  Int?
   ingredients  String

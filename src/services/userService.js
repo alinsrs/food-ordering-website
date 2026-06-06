@@ -3,7 +3,6 @@ import bcrypt from "bcryptjs";
 import jwt from 'jsonwebtoken';
 import {redis} from "@/lib/redis";
 import {MediaService} from "@/services/mediaService";
-import {buildCategoryChildrenInclude} from "@/lib/helper/categoryHelper";
 
 export class UserService {
     userRepository
@@ -61,23 +60,9 @@ export class UserService {
                 status: 401,
                 message: ['UserName or Password is wrong!']
             }
-        let res = {
-            token: '',
-            refreshToken: '',
-            role: foundUser.role,
-            isNew: false
-        }
-        res.token = jwt.sign({
-            exp: Math.floor(Date.now() / 1000) + (60 * 60 * 48),
-            id: foundUser.id,
-            role: foundUser.role,
-        }, process.env.SECRET_KEY);
-        res.refreshToken = jwt.sign({
-            exp: Math.floor(Date.now() / 1000) + (60 * 60 * 48),
-            id: foundUser.id,
-            role: foundUser.role,
-        }, process.env.SECRET_KEY);
-        return res
+        await redis.del(`otp:${data.phoneNumber}`)
+        foundUser.isNew = false
+        return await this.createToken(foundUser)
     }
 
     async sendOtpToUser(data) {
@@ -118,23 +103,44 @@ export class UserService {
         else if(!foundUser.firstName || !foundUser.lastName){
             foundUser.isNew = true
         }
+        return await this.createToken(foundUser)
+    }
+
+    async createToken(data) {
         let res = {
             token: '',
             refreshToken: '',
-            role: foundUser.role,
-            isNew: foundUser.isNew || false
+            role: data.role,
+            isNew: data.isNew || false
         }
         res.token = jwt.sign({
             exp: Math.floor(Date.now() / 1000) + (60 * 60 * 24),
-            id: foundUser.id,
-            role: foundUser.role,
+            id: data.id,
+            role: data.role,
+            restaurant: data.restaurant,
+            addresses: data.addresses,
+            phoneNumber: data.phoneNumber
         }, process.env.SECRET_KEY);
         res.refreshToken = jwt.sign({
-            exp: Math.floor(Date.now() / 1000) + (60 * 60 * 48),
-            id: foundUser.id,
-            role: foundUser.role,
+            exp: Math.floor(Date.now() / 1000) + (60 * 60 * 240),
+            id: data.id,
+            role: data.role,
+            restaurant: data.restaurant,
+            addresses: data.addresses,
+            phoneNumber: data.phoneNumber
         }, process.env.SECRET_KEY);
         return res
+    }
+
+    async checkOtpAndLogin(data) {
+        let isOtpTrue = this.checkOtp(data)
+        if(isOtpTrue){
+            return await this.loginRegister(data)
+        }
+        else throw {
+            error: 'OTP not correct.',
+            status: 400
+        }
     }
 
     async checkOtp(data) {
@@ -143,12 +149,9 @@ export class UserService {
             let checkOTP = await bcrypt.compare(data.otp , otp)
             if(checkOTP){
                 await redis.del(`otp:${data.phoneNumber}`)
-                return await this.loginRegister(data)
+                return true
             }
-            else throw {
-                error: 'OTP not correct.',
-                status: 400
-            }
+            else return false
         }
         else {
             throw {
@@ -186,12 +189,14 @@ export class UserService {
 
     async updateUser(id,data){
         let userData = {...data}
-        if(userData.image){
-            const arrayBuffer = await userData.image.arrayBuffer();
+        if(userData.profileImage){
+            const arrayBuffer = await userData.profileImage.arrayBuffer();
             const buffer = Buffer.from(arrayBuffer);
 
-            userData.image = await this.mediaService.saveFile(buffer, userData.image.name ,'profiles');
+            userData.profileImage = await this.mediaService.saveFile(buffer, userData.profileImage.name ,'profiles');
         }
+        if(userData.password)
+            userData.password = await bcrypt.hash(userData.password, 10)
         return this.userRepository.update(id,userData)
     }
 
@@ -211,5 +216,15 @@ export class UserService {
 
     async enableUser(id){
         return this.userRepository.update(id, {status: 'ENABLED'})
+    }
+
+    async updateUserPassword(phone, userId, data) {
+        let isOtpTrue = await this.checkOtp({phoneNumber: phone, otp: data.otp})
+        if(isOtpTrue)
+            return await this.updateUser(userId, {password: data.password})
+        else throw {
+            error: 'OTP not correct.',
+            status: 400
+        }
     }
 }

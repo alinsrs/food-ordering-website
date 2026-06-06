@@ -38,3 +38,8 @@ export function getUserAddressesFromToken(request) {
     let parsedToken = parseToken(request);
     return parsedToken.addresses
 }
+
+export function getUserPhoneNumberFromToken(request) {
+    let parsedToken = parseToken(request);
+    return parsedToken.phoneNumber
+}

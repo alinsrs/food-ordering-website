@@ -1,7 +1,7 @@
 import {MediaService} from "@/services/mediaService";
 import {RestaurantRepository} from "@/repositories/restaurantRepository";
 import {UserService} from "@/services/userService";
-import slugify from "@sindresorhus/slugify";
+import {manualSlugify} from "@/lib/helper/slugify";
 
 export class RestaurantService {
     restaurantRepository
@@ -18,7 +18,7 @@ export class RestaurantService {
     async createRestaurant(data) {
         let restaurantData = {...data}
         let foundUser = await this.userService.getUserByPhoneNumber(restaurantData.userPhoneNumber)
-        let baseSlug = slugify(restaurantData.name, { lower: true, strict: true });
+        let baseSlug = manualSlugify(restaurantData.name);
         let counter = await this.restaurantRepository.findCountBySlug(baseSlug)
         counter++
         baseSlug = counter > 1 ? `${baseSlug}-${counter}` : baseSlug
@@ -76,6 +76,21 @@ export class RestaurantService {
         return restaurantData
     }
 
+    async uiGetRestaurantDetail(slug){
+        let restaurantData = await this.restaurantRepository.findBySlug(slug)
+        if(!restaurantData)
+            throw {
+                error: 'Restaurant not found',
+                status: 404
+            }
+        if(restaurantData.status !== 'ENABLED')
+            throw {
+                error: "You don't have access to get this restaurant detail.",
+                status: 403
+            }
+        return restaurantData
+    }
+
     async updateRestaurant(id,data){
         let restaurantData = {...data}
         if(restaurantData.logo){
@@ -85,7 +100,7 @@ export class RestaurantService {
             restaurantData.logo = await this.mediaService.saveFile(buffer, restaurantData.logo.name ,'restaurants/logo');
         }
         if(restaurantData.name) {
-            let baseSlug = slugify(restaurantData.name, { lower: true, strict: true });
+            let baseSlug = manualSlugify(restaurantData.name);
             let counter = await this.restaurantRepository.findCountBySlug(baseSlug)
             counter++
             baseSlug = counter > 1 ? `${baseSlug}-${counter}` : baseSlug

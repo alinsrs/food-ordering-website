@@ -1,6 +1,7 @@
 import {CategoryRepository} from "@/repositories/categoryRepository";
 import {buildCategoryChildrenInclude} from "@/lib/helper/categoryHelper";
 import {MediaService} from "@/services/mediaService";
+import {manualSlugify} from "@/lib/helper/slugify";
 
 export class CategoryService {
     categoryRepository
@@ -14,6 +15,11 @@ export class CategoryService {
 
     async createCategory(data){
         let categoryData = {...data}
+        let baseSlug = manualSlugify(categoryData.title);
+        let counter = await this.categoryRepository.findCountBySlug(baseSlug)
+        counter++
+        baseSlug = counter > 1 ? `${baseSlug}-${counter}` : baseSlug
+        categoryData.slug = baseSlug
         if(categoryData.image){
             const arrayBuffer = await categoryData.image.arrayBuffer();
             const buffer = Buffer.from(arrayBuffer);
@@ -55,6 +61,13 @@ export class CategoryService {
             const buffer = Buffer.from(arrayBuffer);
 
             categoryData.image = await this.mediaService.saveFile(buffer, categoryData.image.name ,'categories');
+        }
+        if(categoryData.title) {
+            let baseSlug = manualSlugify(categoryData.title);
+            let counter = await this.categoryRepository.findCountBySlug(baseSlug)
+            counter++
+            baseSlug = counter > 1 ? `${baseSlug}-${counter}` : baseSlug
+            categoryData.slug = baseSlug
         }
         return this.categoryRepository.update(id,categoryData)
     }

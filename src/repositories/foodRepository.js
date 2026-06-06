@@ -42,7 +42,22 @@ export class FoodRepository extends BaseRepository {
     async getByUserIdAndFoodId(userId, foodId) {
         return this.prisma.food.findUnique({
             where: { id: foodId, userId },
-            includes: this.defaultIncludes
+            include: this.defaultIncludes
+        })
+    }
+
+    async findCountBySlug(slug) {
+        return this.prisma.food.count({
+            where: {
+                slug: {contains: slug.trim(), mode: 'insensitive'}
+            }
+        })
+    }
+
+    async findBySlug(slug) {
+        return this.prisma.food.findUnique({
+            where: { slug },
+            include: this.defaultIncludes
         })
     }
 }

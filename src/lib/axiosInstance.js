@@ -1,7 +1,7 @@
 import axios from 'axios';
 import {toast} from "react-toastify";
-
-
+import {setIsAuthenticated} from "@/store/slices/authSlice";
+import {store} from "@/store/store";
 
 // Base URL for the API
 const API_BASE_URL = (service) => {return `${process.env.NEXT_PUBLIC_API_URL}/api/v1/`};
@@ -26,6 +26,10 @@ function handleError(error) {
             autoClose: 4000,
             position: "top-right"
         });
+    }
+    else if (error.response.status === 401) {
+        localStorage.removeItem('token');
+        store.dispatch(setIsAuthenticated(false));
     }
     // TODO error handling
     throw error;

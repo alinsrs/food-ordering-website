@@ -48,7 +48,13 @@ export default function AdminSellersPage() {
 
     return (
         <>
-            <div className="w-full mx-auto flex flex-col my-10 gap-4">
+            <div className="w-full mx-auto flex flex-col gap-4">
+
+                <div className="w-full p-2">
+                    <h1 className="text-2xl font-bold text-text-6">
+                        فروشنده ها
+                    </h1>
+                </div>
                 <div>
                     <button
                         className="float-end px-3 py-2 bg-primary-default rounded-md text-text-6 cursor-pointer font-bold"

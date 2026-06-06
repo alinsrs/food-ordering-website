@@ -3,36 +3,15 @@ import UsersList from "@/components/admin/users/usersList";
 
 export default function AdminUsersPage() {
 
-    const users = [
-        {
-            id: 1,
-            username: "Mohammadreza",
-            phoneNumber: "09123456789",
-            name: "محمدرضا فرضی",
-            email: "user1@example.com",
-            role: 'admin',
-        },
-        {
-            id: 2,
-            username: "Alireza",
-            phoneNumber: "09123456789",
-            name: "علیرضا فرضی",
-            email: "user2@example.com",
-            role: 'seller',
-        },
-        {
-            id: 3,
-            username: "Hossein",
-            phoneNumber: "09123456789",
-            name: "حسین فرضی",
-            email: "user3@example.com",
-            role: "user",
-        },
-    ]
-
     return (
             <div>
-                <UsersList users={users}></UsersList>
+                <div className="w-full p-2">
+                    <h1 className="text-2xl font-bold text-text-6">
+                        کاربران
+                    </h1>
+
+                </div>
+                <UsersList></UsersList>
             </div>
     );
 }

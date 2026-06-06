@@ -1,56 +1,28 @@
+"use client"
+
 import ProfileAddressCard from "@/components/cards/ProfileAddressCard";
 import AddAddressButton from "@/components/address/addAddressButton";
+import {useEffect, useState} from "react";
+import {USER_GET_ADDRESSES} from "@/lib/endPoints/endPoints";
 
 export default function userAddressesPage() {
 
-    const addressesData = [
-        {
-            id: '1',
-            addressTitle: {
-                title: 'عنوان آدرس',
-                value: 'خانه'
-            },
-            address: {
-                title: 'نشانی',
-                value: 'تبریز، ولیعصر،'
-            },
-            phoneNumber: {
-                title: 'شماره تماس',
-                value: '09123456789'
-            },
-        },
-        {
-            id: '2',
-            addressTitle: {
-                title: 'عنوان آدرس',
-                value: 'خانه'
-            },
-            address: {
-                title: 'نشانی',
-                value: 'تبریز، ولیعصر،'
-            },
-            phoneNumber: {
-                title: 'شماره تماس',
-                value: '09123456789'
-            },
-        },
-        {
-            id: '3',
-            addressTitle: {
-                title: 'عنوان آدرس',
-                value: 'خانه'
-            },
-            address: {
-                title: 'نشانی',
-                value: 'تبریز، ولیعصر،'
-            },
-            phoneNumber: {
-                title: 'شماره تماس',
-                value: '09123456789'
-            },
-        },
-    ]
+    const [addressesData, setAddressesData] = useState([]);
 
+    const getAddresses = async () => {
+        try {
+            await USER_GET_ADDRESSES().then(response => setAddressesData(response.data))
+
+        } catch (error) {
+
+        }
+    }
+
+
+
+    useEffect(() => {
+        getAddresses();
+    }, [])
 
     return (
         <div className="w-full p-4 gap-6 flex flex-col ">
@@ -60,14 +32,14 @@ export default function userAddressesPage() {
             </h3>
 
             <div className="w-full flex justify-end">
-                <AddAddressButton />
+                <AddAddressButton/>
             </div>
 
 
             <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                 {addressesData.map((addressData, index) => (
                     <div key={addressData.id} className="w-full flex items-center justify-center">
-                        <ProfileAddressCard addressData={addressData}/>
+                        <ProfileAddressCard addressData={addressData} onSuccess={() => getAddresses()}/>
                     </div>
                 ))}
             </div>

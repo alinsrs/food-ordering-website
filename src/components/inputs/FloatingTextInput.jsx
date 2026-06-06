@@ -26,15 +26,12 @@ export default function FloatingTextInput({
 
     const [isFocused, setIsFocused] = useState(false);
     const [touched, setTouched] = useState(false);
-    const [errorClass, setErrorClass] = useState("border-error-1 text-error-1");
 
     const hasValue = value !== undefined && value !== null && value !== "";
 
-    useEffect(() => {
-        if (isBgOrange) {
-            setErrorClass("border-text-1 text-text-1");
-        }
-    })
+    const errorClass = isBgOrange
+        ? "border-text-1 text-text-1"
+        : "border-error-1 text-error-1";
 
 
     const successClass = "border-text-6 text-text-6";

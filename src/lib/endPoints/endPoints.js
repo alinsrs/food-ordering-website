@@ -207,3 +207,43 @@ export async function USER_CHANGE_PASSWORD_SEND_OTP(body)  {
 export async function USER_CHANGE_PASSWORD(body)  {
     return await putData("", "", `user/profile/changePassword`, body);
 }
+
+export async function GET_RESTAURANTS_UI(query) {
+    return await getData("", "", `ui/restaurants` + (query ? '?'+query : ''));
+}
+
+export async function GET_RESTAURANT_DETAILS_UI(slug, query) {
+    return await getData("", "", `ui/restaurants/${slug}` + (query ? '?'+query : ''));
+}
+
+export async function GET_RESTAURANT_MENUS_UI(slug, query) {
+    return await getData("", "", `ui/restaurants/${slug}/menus` + (query ? '?'+query : ''));
+}
+
+export async function GET_FOODS_BY_MENU_UI(restaurantSlug, menuSlug, query) {
+    return await getData("", "", `ui/restaurants/${restaurantSlug}/menus/${menuSlug}/foods` + (query ? '?'+query : ''));
+}
+
+export async function ADMIN_MAKE_SEED() {
+    return await postData("", "", `admin/seed`);
+}
+
+export async function GET_ALL_PROVINCES() {
+    return await getData("", "", `ui/provinces`);
+}
+
+export async function GET_CITIES(provinceId) {
+    return await getData("", "", `ui/provinces/${provinceId}/cities`);
+}
+
+export async function GET_CART_ITEMS() {
+    return await getData("", "", `user/cart`);
+}
+
+export async function ADD_ITEM_TO_CART(foodId) {
+    return await postData("", "", `user/cart/food/${foodId}/addToCart`);
+}
+
+export async function DELETE_ITEM_FROM_CART(foodId) {
+    return await deleteData("", "", `user/cart/food/${foodId}/reduceFromCart`);
+}

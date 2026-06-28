@@ -57,9 +57,8 @@ export default function EditAddress({address}) {
         try {
 
             const payload = JSON.stringify(addressDetails);
-            if (address.id) await SELLER_EDIT_ADDRESS(address.id, payload);
+            if (address?.id) await SELLER_EDIT_ADDRESS(address.id, payload);
                 else await SELLER_CREATE_NEW_ADDRESS(payload);
-
 
             toast.success("آدرس با موفقیت ثبت شد");
 

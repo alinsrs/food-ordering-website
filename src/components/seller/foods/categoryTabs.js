@@ -1,7 +1,5 @@
 "use client";
 
-import { getUrl } from "@/lib/helper";
-
 export default function CategoryTabs({ categories, activeCategory, onCategoryChange }) {
     return (
         <div className="flex gap-2 overflow-x-auto pb-2">

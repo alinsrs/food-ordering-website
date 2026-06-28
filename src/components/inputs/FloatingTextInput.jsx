@@ -41,9 +41,9 @@ export default function FloatingTextInput({
         <>
             <div
                 className={`w-full min-h-14 inline-flex flex-col relative font-bold z-10 ${(isRequired && touched && !hasValue) ? errorClass : successClass}`}>
-                <label className={`origin-bottom-right max-w-[calc(100%-24px)] pointer-events-none z-20 text-sm
+                <label className={`origin-bottom-right max-w-[calc(100%-24px)] pointer-events-none z-20 text-sm 
                                    whitespace-nowrap absolute transition-all ease-in-out overflow-hidden
-                                   ${(isFocused || hasValue) ? "scale-100 -translate-x-7 -translate-y-3" : "-translate-x-4.5 translate-y-4.5 scale-115"}  
+                                   ${(isFocused || hasValue) ? "scale-100 -translate-x-7 -translate-y-3" : "-translate-x-4.5 translate-y-4.5 scale-115 text-text-6/50"}  
                                    `}>
                     {label}
                 </label>

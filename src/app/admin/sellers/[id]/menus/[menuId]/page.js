@@ -73,7 +73,7 @@ export default function AdminMenuPage({params}) {
             </div>
 
             <div className="w-full overflow-x-auto rounded-xl border border-background-3">
-                <table className="min-w-max w-full bg-background-1 text-right">
+                <table className="w-full bg-background-1 text-right overflow-x-auto">
                     <thead className="bg-background-3 text-text-6">
                     <tr>
                         <th className="p-4">ردیف</th>
@@ -104,7 +104,7 @@ export default function AdminMenuPage({params}) {
                                 {food.name}
                             </td>
 
-                            <td className="p-4">
+                            <td className="p-4 whitespace-normal min-w-40 max-w-80">
                                 {food.ingredients}
                             </td>
 

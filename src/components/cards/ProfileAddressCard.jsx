@@ -4,7 +4,7 @@ export default function ProfileAddressCard({addressData, onSuccess}) {
 
 
     return (
-        <div className="w-full flex flex-col gap-4 p-4 bg-background-3 rounded-lg">
+        <div className="w-full h-full flex flex-col gap-4 p-4 bg-background-3 rounded-lg">
             <div className="w-full flex justify-end">
                 <EditAddressButton addressData={addressData} onSuccess={onSuccess} />
             </div>

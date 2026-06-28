@@ -1,6 +1,5 @@
 import "../globals.css";
 
-import Providers from "@/app/providers";
 import AdminAsideMenu from "@/components/admin/asideMenu/adminAsideMenu";
 import AdminCheck from "@/components/admin/adminCheck";
 
@@ -19,7 +18,7 @@ export default function AdminLayout({children}) {
                     </div>
 
                     <div
-                        className="w-full overflow-x-scroll bg-background-2 rounded-xl p-5">
+                        className="w-full bg-background-2 rounded-xl p-5">
                         {children}
                     </div>
                 </div>

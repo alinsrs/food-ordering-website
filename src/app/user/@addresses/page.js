@@ -36,10 +36,15 @@ export default function userAddressesPage() {
             </div>
 
 
-            <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div className="w-full grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {addressesData.map((addressData, index) => (
                     <div key={addressData.id} className="w-full flex items-center justify-center">
-                        <ProfileAddressCard addressData={addressData} onSuccess={() => getAddresses()}/>
+                        <div className="w-full h-full">
+                            <ProfileAddressCard
+                                addressData={addressData}
+                                onSuccess={() => getAddresses()}
+                            />
+                        </div>
                     </div>
                 ))}
             </div>

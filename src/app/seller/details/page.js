@@ -6,6 +6,7 @@ import FloatingTextInput from "@/components/inputs/FloatingTextInput";
 import ImageInput from "@/components/inputs/ImageInput";
 import FloatingTextAreaInput from "@/components/inputs/FloatingTextAreaInput";
 import EditAddress from "@/components/seller/details/editAddress";
+import {useSelector} from "react-redux";
 
 export default function SellerProfilePage() {
 
@@ -33,6 +34,8 @@ export default function SellerProfilePage() {
         });
     };
 
+    const restaurantId = useSelector((state) => state.seller.restaurantId);
+
 
     useEffect(() => {
         getSellerDetails();
@@ -48,7 +51,7 @@ export default function SellerProfilePage() {
         }
 
 
-        await EDIT_SELLER_DETAILS(sellerDetails.restaurant.id, formData);
+        await EDIT_SELLER_DETAILS(restaurantId, formData);
 
         getSellerDetails();
 

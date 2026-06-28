@@ -28,6 +28,8 @@ export default function LandingPage() {
                     <FoodGrid1></FoodGrid1>
 
                 </div>
+
+
             </div>
         </div>
     );

@@ -1,5 +1,4 @@
 import "../globals.css";
-import Providers from "@/app/providers";
 
 
 import UserPanelWrapper from "@/components/user/userPanelWrapper";

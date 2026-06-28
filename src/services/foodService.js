@@ -1,6 +1,7 @@
 import {MediaService} from "@/services/mediaService";
 import {FoodRepository} from "@/repositories/foodRepository";
 import {MenuService} from "@/services/menuService";
+import {manualSlugify} from "@/lib/helper/slugify";
 
 export class FoodService {
     foodRepository
@@ -17,6 +18,11 @@ export class FoodService {
     async createFood(menuId ,data){
         let foodData = {...data}
         let foundMenu = await this.menuService.getMenuDetail(menuId)
+        let baseSlug = manualSlugify(foodData.name);
+        let counter = await this.foodRepository.findCountBySlug(baseSlug)
+        counter++
+        baseSlug = counter > 1 ? `${baseSlug}-${counter}` : baseSlug
+        foodData.slug = baseSlug
         if(foundMenu){
             if(foodData.image){
                 const arrayBuffer = await foodData.image.arrayBuffer();
@@ -52,8 +58,37 @@ export class FoodService {
         })
     }
 
+    async getActiveMenuFoods(page,limit,search,menuSlug,sort,direction){
+        return await this.foodRepository.findPaginated({
+            ...(page && {page}),
+            ...(limit && {limit}),
+            ...(sort && {sort}),
+            ...(direction && {direction}),
+            where: {
+                menu : {
+                    status: 'ENABLED',
+                    ...(menuSlug && {slug: menuSlug}),
+                },
+                ...((search && search.trim() !== "") && {title: {contains: search.trim(), mode: 'insensitive'}}),
+            },
+            include: {
+                menu: true
+            },
+        })
+    }
+
     async getFoodsGroupedByCategory(search,menuId){
         return this.foodRepository.getFoodsGroupedByCategory(menuId, search);
+    }
+
+    async getFoodDetailBySlug(slug){
+        let foodData = await this.foodRepository.findBySlug(slug)
+        if(!foodData)
+            throw {
+                error: 'food not found',
+                status: 404
+            }
+        return foodData
     }
 
     async getFoodDetail(id){
@@ -73,6 +108,13 @@ export class FoodService {
             const buffer = Buffer.from(arrayBuffer);
 
             foodData.image = await this.mediaService.saveFile(buffer, foodData.image.name ,'restaurants/menus/foods/image');
+        }
+        if(foodData.name) {
+            let baseSlug = manualSlugify(foodData.name);
+            let counter = await this.foodRepository.findCountBySlug(baseSlug)
+            counter++
+            baseSlug = counter > 1 ? `${baseSlug}-${counter}` : baseSlug
+            foodData.slug = baseSlug
         }
         return this.foodRepository.update(id,foodData)
     }

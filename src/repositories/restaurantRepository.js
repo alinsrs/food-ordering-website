@@ -10,7 +10,7 @@ export class RestaurantRepository extends BaseRepository {
 
     get defaultIncludes() {
         return {
-            addresses: true,
+            address: true,
             images: true
         };
     }
@@ -43,21 +43,22 @@ export class RestaurantRepository extends BaseRepository {
 
     async findBySlug(slug) {
         return this.prisma.restaurant.findUnique({
-            where: { slug }
+            where: { slug },
+            include: this.defaultIncludes
         })
     }
 
     async getById(id) {
         return this.prisma.restaurant.findUnique({
             where: { id: id },
-            includes: this.defaultIncludes
+            include: this.defaultIncludes
         })
     }
 
     async getByUserIdAndRestaurantId(userId, restaurantId) {
         return this.prisma.restaurant.findUnique({
             where: { id: restaurantId, userId },
-            includes: this.defaultIncludes
+            include: this.defaultIncludes
         })
     }
 

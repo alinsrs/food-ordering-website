@@ -16,7 +16,7 @@ export const POST = withAuth(async (request, _context) => {
         }
     }
 
-    let otpSentResponse = await userService.checkOtp(result.data)
+    let otpSentResponse = await userService.checkOtpAndLogin(result.data)
     return NextResponse.json(
             otpSentResponse,
             {status: 200}

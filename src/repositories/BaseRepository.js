@@ -31,26 +31,43 @@ export class BaseRepository{
     return this.model.findMany({ where });
   }
 
-  async create(data) {
-    try {
-      return this.model.create({ data });
-    } catch (error) {
-      if (error.code === 'P2003') {
-        throw new Error(
-          `Foreign key constraint failed: ${error.meta?.field_name || 'unknown field'}`
-        );
-      }
-      throw error;
+    async create(data) {
+        try {
+            return this.model.create({ data });
+        } catch (error) {
+            if (error.code === 'P2003') {
+                throw new Error(
+                        `Foreign key constraint failed: ${error.meta?.field_name || 'unknown field'}`
+                );
+            }
+            throw error;
+        }
     }
-  }
+
+    async createMany(data) {
+        try {
+            return this.model.createMany({ data });
+        } catch (error) {
+            if (error.code === 'P2003') {
+                throw new Error(
+                        `Foreign key constraint failed: ${error.meta?.field_name || 'unknown field'}`
+                );
+            }
+            throw error;
+        }
+    }
 
   async update(id, data) {
     return this.model.update({ where: { id }, data });
   }
 
-  async delete(id) {
-    return this.model.delete({ where: { id } });
-  }
+    async delete(id) {
+        return this.model.delete({ where: { id } });
+    }
+
+    async deleteMany() {
+        return this.model.deleteMany();
+    }
 
   async softDelete(id) {
     return this.model.update({
